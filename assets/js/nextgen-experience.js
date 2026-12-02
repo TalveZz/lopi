@@ -138,7 +138,7 @@
     }
     var primaryTopics = ['candidato', 'empresa', 'cv', 'cursos'];
     function chipsFor(keys) { return keys.map(function (key) { return '<button type="button" data-ng-topic="' + key + '">' + topics[key].label + '</button>'; }).join(''); }
-    var help = makeDialog('ng-experience-help', 'Ajuda NextGen', '<p class="ng-chat-notice">IA protegida por soul.md · não compartilhe dados pessoais reais.</p><div class="ng-chat-log" role="log" aria-label="Conversa com a Lia" aria-live="polite" aria-relevant="additions" aria-atomic="false"></div><div class="ng-experience-chips ng-chat-shortcuts" aria-label="Respostas rápidas">' + chipsFor(primaryTopics) + '</div><details class="ng-chat-more"><summary>Outros assuntos</summary><div class="ng-experience-chips">' + chipsFor(Object.keys(topics).filter(function (key) { return !primaryTopics.includes(key); })) + '</div></details><form class="ng-experience-form ng-chat-composer"><label class="ng-experience-sr" for="ng-experience-question">Sua mensagem para o assistente</label><input id="ng-experience-question" type="text" maxlength="250" autocomplete="off" placeholder="Escreva sua dúvida para a Lia…"><button type="submit" aria-label="Enviar mensagem">Enviar <span aria-hidden="true">↑</span></button></form><div class="ng-chat-footer"><p>IA NextGen + respostas rápidas seguras.</p><button type="button" data-ng-clear-chat>Limpar conversa</button></div>');
+    var help = makeDialog('ng-experience-help', 'Ajuda NextGen', '<p class="ng-chat-notice">IA protegida por soul.md · não compartilhe dados pessoais reais.</p><div class="ng-chat-log" role="log" aria-label="Conversa com a Lia" aria-live="polite" aria-relevant="additions" aria-atomic="false"></div><div class="ng-experience-chips ng-chat-shortcuts" aria-label="Sugestões rápidas">' + chipsFor(primaryTopics) + '</div><details class="ng-chat-more"><summary>Outros assuntos</summary><div class="ng-experience-chips">' + chipsFor(Object.keys(topics).filter(function (key) { return !primaryTopics.includes(key); })) + '</div></details><form class="ng-experience-form ng-chat-composer"><label class="ng-experience-sr" for="ng-experience-question">Sua mensagem para o assistente</label><input id="ng-experience-question" type="text" maxlength="250" autocomplete="off" placeholder="Escreva sua dúvida para a Lia…"><button type="submit" aria-label="Enviar mensagem">Enviar <span aria-hidden="true">↑</span></button></form><div class="ng-chat-footer"><p>IA NextGen · protegida por soul.md.</p><button type="button" data-ng-clear-chat>Limpar conversa</button></div>');
     var helpTitle = help.querySelector('.ng-experience-heading h2');
     helpTitle.outerHTML = '<div class="ng-chat-agent"><img src="' + avatarURL + '" width="48" height="48" alt="Rosto ilustrado da Lia, assistente virtual"><div><h2 id="ng-experience-help-title">Ajuda NextGen</h2><p>Lia · IA virtual protegida</p></div></div>';
     var labels = { largerText: 'Texto maior', highContrast: 'Alto contraste', reducedMotion: 'Reduzir movimentos', underlinedLinks: 'Sublinhar links' };
@@ -223,13 +223,11 @@
         return;
       }
 
-      var localResult = answerFor(raw);
-      var normalized = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-      var isGreeting = /^(oi|ola|bom dia|boa tarde|boa noite|inicio|voltar|menu)[!.?\s]*$/.test(normalized);
       var endpoint = resolveApiEndpoint();
 
-      if (isTopicShortcut || isGreeting || !endpoint) {
-        var syncOutput = message('assistant', localResult.text, isTopicShortcut ? 'Lia · atalho rápido' : 'Lia · IA NextGen');
+      if (isTopicShortcut || !endpoint) {
+        var localResult = answerFor(raw);
+        var syncOutput = message('assistant', localResult.text, 'Lia · IA NextGen');
         syncOutput.setAttribute('data-ng-answer', '');
         attachAction(syncOutput, localResult);
         pushHistory('user', label || raw);
@@ -245,11 +243,9 @@
       var historySnapshot = conversationHistory.slice(-6);
       pushHistory('user', raw);
 
-      var pendingOutput = message('assistant', localResult.text, 'Lia · consultando IA…');
+      var pendingOutput = message('assistant', 'Digitando…', 'Lia · IA NextGen');
       pendingOutput.setAttribute('data-ng-answer', '');
       pendingOutput.classList.add('ng-chat-message--pending');
-      attachAction(pendingOutput, localResult);
-      showNextSteps(localResult);
       chatLog.scrollTop = chatLog.scrollHeight;
 
       var pagePath = root.location && root.location.pathname ? root.location.pathname.replace(/^\/+/, '') || 'index.html' : '';
@@ -272,20 +268,20 @@
         if (!pendingOutput.isConnected) return;
         pendingOutput.classList.remove('ng-chat-message--pending');
         var safeText = String((data && data.reply) || '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 700);
-        if (!safeText) safeText = localResult.text;
+        if (!safeText) safeText = 'Como posso te ajudar hoje na NextGen?';
         pendingOutput.querySelector('.ng-chat-speaker').textContent = data && data.blocked ? 'Lia · proteção ativa' : 'Lia · IA NextGen';
         pendingOutput.querySelector('p').textContent = safeText;
-        attachAction(pendingOutput, data && (data.action || data.accessibility) ? data : localResult);
+        attachAction(pendingOutput, data && (data.action || data.accessibility) ? data : null);
         pushHistory('assistant', safeText);
         chatLog.scrollTop = chatLog.scrollHeight;
       }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         if (!pendingOutput.isConnected) return;
         pendingOutput.classList.remove('ng-chat-message--pending');
-        pendingOutput.querySelector('.ng-chat-speaker').textContent = 'Lia · orientação local';
-        pendingOutput.querySelector('p').textContent = localResult.text;
-        attachAction(pendingOutput, localResult);
-        pushHistory('assistant', localResult.text);
+        var offlineMsg = 'Não consegui conectar à IA no momento. Verifique sua conexão e tente novamente em instantes.';
+        pendingOutput.querySelector('.ng-chat-speaker').textContent = 'Lia · IA NextGen';
+        pendingOutput.querySelector('p').textContent = offlineMsg;
+        attachAction(pendingOutput, null);
       });
     }
     startConversation();

@@ -38,8 +38,8 @@ test('editorial image is local, descriptive, and has intrinsic dimensions', () =
     assert.doesNotMatch(src, /^https?:/);
   }
 });
-test('demo limitations and predefined assistant are disclosed', () => {
+test('demo limitations and AI assistant are disclosed', () => {
   assert.match(html, /anúncios são exemplos, não vagas em tempo real/);
-  assert.match(html, /respostas predefinidas/);
+  assert.match(html, /protegida por soul\.md/);
   assert.match(html, /Não há envio de candidaturas a empresas/);
 });
