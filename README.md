@@ -7,10 +7,10 @@ Site estático em HTML, CSS e JavaScript, com arquivos já gerados para servir d
 Na pasta do projeto:
 
 ```sh
-python -m http.server 4173 --bind 127.0.0.1
+python server.py
 ```
 
-Abra `http://127.0.0.1:4173/` para a prévia local. A hospedagem usa GitHub Pages a partir da branch `main`, na raiz, com o domínio configurado em `CNAME`. O arquivo `.nojekyll` permite servir os arquivos estáticos gerados sem processamento Jekyll.
+Abra `http://127.0.0.1:4173/` para a prévia local com a API segura da Lia (`/api/lia`) ativa (ou use `node server.cjs`). Para hospedagem estática no GitHub Pages (`CNAME` `next-gen.online`), há um Worker pronto em `cloudflare-worker/` que protege a chave da NVIDIA NIM, aplica CORS restrito e impõe o `soul.md` no servidor. O arquivo `.nojekyll` permite servir os arquivos estáticos gerados sem processamento Jekyll.
 
 ## Implementado
 
@@ -19,7 +19,7 @@ Abra `http://127.0.0.1:4173/` para a prévia local. A hospedagem usa GitHub Page
 - `jornada.html`: currículo existente em PDF/DOCX (até 5 MB), escolha da área e teste direto sem curso obrigatório. O arquivo fica apenas na aba: não é enviado, lido por IA ou salvo após recarregar.
 - Alternativa para montar e baixar um rascunho de currículo em TXT. Nenhum dado é enviado para servidor.
 - Avaliações introdutórias de Administração, Atendimento e Tecnologia, com cinco questões por área, explicações, correção e nova tentativa. Sem cronômetro; limiar demonstrativo de 80%.
-- Chat de suporte com avatar ilustrado da Lia, histórico de mensagens dos dois lados, respostas rápidas contextuais para candidatos e empresas e limpeza de conversa. As mensagens ficam apenas na memória da aba. O assistente é explicitamente automático: não utiliza IA generativa, serviços externos ou chaves de API.
+- Chat de suporte com avatar ilustrado da Lia integrado ao modelo `nvidia/nemotron-3.5-bolt-e4b` (NVIDIA NIM), blindado por `soul.md` e filtros determinísticos contra prompt injection, exfiltração de prompt/chaves, XSS, abuso de escopo e envio de CPF/senhas, além de respostas rápidas locais de contingência.
 - Preferências de texto maior, alto contraste, links sublinhados e redução de movimento, salvas localmente quando permitido. Diálogos com rótulos, Escape e retorno de foco.
 - Catálogo renovado de nove aulas introdutórias, com fotos locais, filtros, detalhes, exercício corrigido e conclusão demonstrativa local. Cursos continuam opcionais.
 - Avaliações práticas por curso em `avaliacao.html`: tarefas objetivas, entrega escrita e critérios de revisão humana. Quem já domina o assunto pode ir direto ao desafio. O relatório pode ser baixado em TXT e examinado na visão da empresa no mesmo navegador; não há verificação de identidade ou certificação profissional. Consulte `docs/avaliacoes.md` para os limites e controles necessários em produção.

@@ -32,7 +32,7 @@ test('shared helper opens a labelled native dialog and restores focus on Escape'
   assert.equal(dialog.tagName, 'DIALOG');
   assert.ok(dialog.open);
   assert.ok(d.getElementById(dialog.getAttribute('aria-labelledby')));
-  assert.match(dialog.textContent, /Respostas predefinidas\. Não é IA generativa\./);
+  assert.match(dialog.textContent, /IA protegida por soul\.md/);
   dialog.querySelector('[data-ng-topic="cv"]').click();
   assert.equal(dialog.querySelector('[data-ng-answer] a').getAttribute('href'), 'jornada.html');
   dialog.querySelector('input').value = '<script>malicioso</script>';

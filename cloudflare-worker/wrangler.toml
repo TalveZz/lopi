@@ -1,0 +1,11 @@
+name = "nextgen-lia-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+NVIDIA_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
+
+# Para configurar ou rotacionar a chave como Secret encriptado na Cloudflare:
+# npx wrangler secret put NVIDIA_API_KEY
+# Rota recomendada no domínio Cloudflare (next-gen.online):
+# routes = [{ pattern = "next-gen.online/api/lia*", zone_name = "next-gen.online" }]

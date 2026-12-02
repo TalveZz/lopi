@@ -7,7 +7,9 @@
     "test:audit": "node tests/site-audit-e2e.cjs",
     "test": "node --test --test-concurrency=1 tests/*.test.cjs",
     "test:e2e": "node tests/journey-e2e.cjs && node tests/integration-e2e.cjs",
-    "start": "python -m http.server 4173 --bind 127.0.0.1"
+    "start": "python server.py",
+    "start:node": "node server.cjs",
+    "test:security": "python tests/lia-security.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.11.1",

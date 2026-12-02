@@ -54,7 +54,7 @@ html.ng-x-reducedMotion *, html.ng-x-reducedMotion *::before, html.ng-x-reducedM
 #ng-experience-help .ng-chat-notice{margin:0;padding:9px 16px;background:#edf4e7;color:#34482c;font-size:.64rem;text-align:center;flex-shrink:0}
 .ng-chat-log{flex:1;min-height:80px;overflow:auto;overscroll-behavior:contain;padding:18px 16px;display:flex;flex-direction:column;gap:14px;background:#f4f6f8;scrollbar-width:thin}
 .ng-chat-message{max-width:92%;padding:12px 14px;border-radius:13px;flex-shrink:0;overflow-wrap:anywhere;min-width:0;align-self:flex-start;background:white;border:1px solid #dce3e9;color:#13253e}
-.ng-chat-message--assistant{border-bottom-left-radius:3px}.ng-chat-message--user{align-self:flex-end;background:#e5f1d9;border-color:#cee1bd;border-bottom-right-radius:3px}
+.ng-chat-message--assistant{border-bottom-left-radius:3px}.ng-chat-message--pending{border-style:dashed;border-color:#7a93ab}.ng-chat-message--user{align-self:flex-end;background:#e5f1d9;border-color:#cee1bd;border-bottom-right-radius:3px}
 #ng-experience-help .ng-chat-message p{font-size:.79rem;line-height:1.7;margin:5px 0 0;color:inherit}
 .ng-chat-speaker{font-size:.6rem;font-weight:600;display:block;color:#4d6173}
 #ng-experience-help .ng-chat-message a,#ng-experience-help .ng-chat-message button{font-size:.76rem;color:#13253e;display:inline-flex;align-items:center;min-height:44px;margin-top:9px;text-decoration:underline;font-weight:600;max-width:100%;white-space:normal}
