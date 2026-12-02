@@ -81,14 +81,18 @@
     'calculadora-ferias.html': true,
     'calculadora-rescisao.html': true
   };
+  var CLOUD_WORKER_URL = 'https://nextgen-lia-api.nextgen-talvezz.workers.dev/api/lia';
   function resolveApiEndpoint() {
     if (root.NEXTGEN_LIA_API_URL === false) return '';
     if (typeof root.NEXTGEN_LIA_API_URL === 'string' && root.NEXTGEN_LIA_API_URL) return root.NEXTGEN_LIA_API_URL;
     var meta = document.querySelector('meta[name="nextgen-lia-api"]');
     if (meta && meta.content) return meta.content;
     if (!root.fetch || !root.location) return '';
-    var host = root.location.hostname || '';
+    var host = (root.location.hostname || '').toLowerCase();
     if (!host || /\.test$/i.test(host) || root.location.protocol === 'file:') return '';
+    if (host === 'next-gen.online' || host === 'www.next-gen.online' || /\.github\.io$/i.test(host)) {
+      return CLOUD_WORKER_URL;
+    }
     return '/api/lia';
   }
   function init() {
@@ -249,11 +253,18 @@
       chatLog.scrollTop = chatLog.scrollHeight;
 
       var pagePath = root.location && root.location.pathname ? root.location.pathname.replace(/^\/+/, '') || 'index.html' : '';
-      root.fetch(endpoint, {
+      var payloadBody = JSON.stringify({ message: raw, history: historySnapshot, page: pagePath });
+      var fetchOptions = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: raw, history: historySnapshot, page: pagePath }),
+        body: payloadBody,
         signal: controller ? controller.signal : undefined
+      };
+      root.fetch(endpoint, fetchOptions).then(function (resp) {
+        if ((!resp || !resp.ok) && endpoint === '/api/lia') {
+          return root.fetch(CLOUD_WORKER_URL, fetchOptions);
+        }
+        return resp;
       }).then(function (resp) {
         if (!resp || !resp.ok) throw new Error('upstream_unavailable');
         return resp.json();

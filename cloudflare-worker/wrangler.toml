@@ -1,6 +1,14 @@
 name = "nextgen-lia-api"
 main = "worker.js"
-compatibility_date = "2026-01-01"
+compatibility_date = "2026-12-02"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
 
 [vars]
 NVIDIA_MODEL = "nvidia/nemotron-3.5-bolt-e4b"

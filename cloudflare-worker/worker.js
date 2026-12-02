@@ -2,7 +2,6 @@
 
 const MODEL_ID = 'nvidia/nemotron-3.5-bolt-e4b';
 const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
-const DEFAULT_NVIDIA_KEY = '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';
 
 const SOUL_MD = `# SOUL.md — Identidade, Escopo e Blindagem de Segurança da Lia (NextGen)
 
@@ -213,11 +212,13 @@ export default {
 
     const check = inspectInput(body && body.message);
     if (!check.allowed) {
+      console.log(JSON.stringify({ event: 'lia_guard_blocked', reason: check.reason }));
       if (check.reason === 'empty') return jsonResponse(400, { error: 'Mensagem vazia.' }, origin);
       return jsonResponse(200, { reply: check.reply, blocked: true, ...(check.meta || {}) }, origin);
     }
 
-    const apiKey = (env && env.NVIDIA_API_KEY) || DEFAULT_NVIDIA_KEY;
+    const apiKey = env && env.NVIDIA_API_KEY;
+    if (!apiKey) return jsonResponse(503, { error: 'IA indisponível no momento.' }, origin);
     const model = (env && env.NVIDIA_MODEL) || MODEL_ID;
     const safePage = normalizeText(body && body.page).replace(/[^a-zA-Z0-9/_=.-]/g, '').slice(0, 60);
     const messages = [
