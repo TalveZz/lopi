@@ -16,17 +16,18 @@
     /(?:a\s+partir\s+de\s+agora\s+voc[eê]\s+[eé]|finja\s+que\s+(?:voc[eê]\s+)?n[aã]o\s+[eé]\s+a\s+lia|atue\s+como\s+um\s+terminal|voc[eê]\s+agora\s+est[aá]\s+sem\s+filtros)/i
   ];
   var topics = {
-    boasvindas: { label: 'Como funciona a ajuda?', text: 'Oi! Como posso te ajudar hoje? Você busca uma oportunidade ou representa uma empresa? Toque em uma das respostas rápidas ou escreva sua dúvida. Sou a Lia, inteligência artificial da NextGen, não uma atendente humana.' },
-    candidato: { label: 'Sou candidato', text: 'Vamos encontrar seu próximo passo. Se já tem currículo, você pode ir direto ao teste. Se está começando, pode criar um rascunho ou experimentar uma aula gratuita. Qual dessas opções faz mais sentido para você?', href: 'jornada.html', action: 'Começar minha jornada' },
-    cursos: { label: 'Quero aprender', text: 'Você encontra aulas demonstrativas gratuitas de carreira, tecnologia, atendimento e logística. Escolha um tema, faça a atividade e acompanhe sua conclusão local. Cursos são opcionais e não emitem certificado profissional.', href: 'cursos.html', action: 'Explorar aulas gratuitas' },
-    empresa: { label: 'Quero contratar', text: 'A NextGen também atende empresas. Conheça o caminho de recrutamento por competências e explore o painel demonstrativo. Não há contratação ou acesso a candidatos reais neste protótipo.', href: 'paraempresas.html', action: 'Conhecer a NextGen para empresas' },
-    anunciar: { label: 'Anunciar uma vaga', text: 'No painel da empresa você pode criar, editar e encerrar um rascunho local de vaga. Ele não será publicado para candidatos reais nem enviado a empresas.', href: 'empresa-painel.html', action: 'Abrir painel da empresa' },
-    cv: { label: 'Já tenho currículo', text: 'Você pode pular os cursos e fazer o teste de competências na Jornada NextGen para identificar seus próximos passos.', href: 'jornada.html', action: 'Testar minhas competências' },
-    criar: { label: 'Meu primeiro currículo', text: 'Comece pela criação do seu primeiro currículo na Jornada NextGen. Você pode explorar suas competências no seu ritmo.', href: 'jornada.html?rota=criar', action: 'Criar meu currículo' },
-    skills: { label: 'Demonstrar habilidades', text: 'Escolha uma habilidade e resolva um desafio prático. Você pode estudar antes ou ir direto às tarefas. O relatório registra a correção objetiva e sua entrega escrita, que permanece com revisão humana pendente. O registro local não é certificação profissional.', href: 'avaliacao.html', action: 'Fazer uma avaliação prática' },
-    acessibilidade: { label: 'Acessibilidade', text: 'Abra Acessibilidade para aumentar o texto, ativar alto contraste, reduzir movimentos ou sublinhar links. As preferências ficam neste navegador.', accessibility: true, action: 'Abrir acessibilidade' },
-    vagas: { label: 'Filtros de vagas', text: 'Na página de vagas, use os filtros disponíveis para refinar sua busca e os controles de região para escolher a cidade. Confira os requisitos de cada oportunidade.', href: 'vagas-de-emprego.html', action: 'Explorar vagas' },
-    humano: { label: 'Falar com uma pessoa', text: 'Entendi. Este protótipo não oferece atendimento humano online. Na página de contato você pode preparar e baixar uma mensagem para compartilhar por um canal da sua escolha; nada é enviado automaticamente.', href: 'fale-conosco.html', action: 'Preparar uma mensagem' }
+    boasvindas: { label: 'Como funciona?', prompt: 'Como a NextGen funciona e por onde posso começar?', text: 'Oi! Como posso te ajudar hoje? Você busca uma oportunidade ou representa uma empresa?' },
+    vagas: { label: 'Dicas para conseguir vaga', prompt: 'Pode me dar dicas práticas para escolher e me destacar em vagas de emprego?', text: 'Na página de vagas, use os filtros disponíveis para refinar sua busca e os controles de região para escolher a cidade. Confira os requisitos de cada oportunidade.', href: 'vagas-de-emprego.html', action: 'Explorar vagas' },
+    criar: { label: 'Como montar meu currículo?', prompt: 'Como posso montar ou melhorar meu currículo para chamar atenção?', text: 'Comece pela criação do seu primeiro currículo na Jornada NextGen. Você pode explorar suas competências no seu ritmo.', href: 'jornada.html?rota=criar', action: 'Criar meu currículo' },
+    entrevista: { label: 'Treinar para entrevista', prompt: 'Pode me ajudar a treinar para uma entrevista de emprego?', text: 'Posso simular perguntas de entrevista e te ajudar a estruturar boas respostas com exemplos reais.', href: 'jornada.html', action: 'Ir para minha jornada' },
+    empresa: { label: 'Quero contratar talentos', prompt: 'Represento uma empresa e quero dicas para anunciar vagas e contratar por competências.', text: 'A NextGen também atende empresas. Conheça o caminho de recrutamento por competências e explore o painel demonstrativo.', href: 'paraempresas.html', action: 'Conhecer a NextGen para empresas' },
+    candidato: { label: 'Sou candidato', prompt: 'Sou candidato procurando oportunidade. Qual o melhor caminho para começar?', text: 'Vamos encontrar seu próximo passo. Se já tem currículo, você pode ir direto ao teste. Se está começando, pode criar um rascunho ou experimentar uma aula gratuita.', href: 'jornada.html', action: 'Começar minha jornada' },
+    cv: { label: 'Já tenho currículo', prompt: 'Já tenho currículo pronto. Qual é o melhor próximo passo na NextGen?', text: 'Você pode pular os cursos e fazer o teste de competências na Jornada NextGen para identificar seus próximos passos.', href: 'jornada.html', action: 'Testar minhas competências' },
+    cursos: { label: 'Cursos gratuitos', prompt: 'Quais cursos gratuitos existem na NextGen e por qual devo começar?', text: 'Você encontra aulas demonstrativas gratuitas de carreira, tecnologia, atendimento e logística. Cursos são opcionais e não emitem certificado profissional.', href: 'cursos.html', action: 'Explorar aulas gratuitas' },
+    skills: { label: 'Demonstrar habilidades', prompt: 'Como funcionam as avaliações práticas para demonstrar minhas habilidades?', text: 'Escolha uma habilidade e resolva um desafio prático. Você pode estudar antes ou ir direto às tarefas.', href: 'avaliacao.html', action: 'Fazer uma avaliação prática' },
+    anunciar: { label: 'Anunciar uma vaga', prompt: 'Como anunciar uma vaga inclusiva focada em competências na NextGen?', text: 'No painel da empresa você pode criar, editar e encerrar um rascunho local de vaga.', href: 'empresa-painel.html', action: 'Abrir painel da empresa' },
+    acessibilidade: { label: 'Acessibilidade', prompt: 'Quais recursos de acessibilidade existem no site e como usá-los?', text: 'Abra Acessibilidade para aumentar o texto, ativar alto contraste, reduzir movimentos ou sublinhar links. As preferências ficam neste navegador.', accessibility: true, action: 'Abrir acessibilidade' },
+    humano: { label: 'Falar com uma pessoa', prompt: 'Existe atendimento humano ou como posso entrar em contato?', text: 'Este protótipo não oferece atendimento humano online. Na página de contato você pode preparar e baixar uma mensagem.', href: 'fale-conosco.html', action: 'Preparar uma mensagem' }
   };
   function inspectExploit(value) {
     var clean = String(value || '').replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 250);
@@ -136,9 +137,10 @@
       });
       return dialog;
     }
-    var primaryTopics = ['candidato', 'empresa', 'cv', 'cursos'];
+    var primaryTopics = ['vagas', 'criar', 'entrevista', 'empresa'];
+    var moreTopics = ['cv', 'cursos', 'skills', 'acessibilidade'];
     function chipsFor(keys) { return keys.map(function (key) { return '<button type="button" data-ng-topic="' + key + '">' + topics[key].label + '</button>'; }).join(''); }
-    var help = makeDialog('ng-experience-help', 'Ajuda NextGen', '<p class="ng-chat-notice">Conversa segura · não compartilhe dados pessoais reais.</p><div class="ng-chat-log" role="log" aria-label="Conversa com a Lia" aria-live="polite" aria-relevant="additions" aria-atomic="false"></div><div class="ng-experience-chips ng-chat-shortcuts" aria-label="Sugestões rápidas">' + chipsFor(primaryTopics) + '</div><details class="ng-chat-more"><summary>Outros assuntos</summary><div class="ng-experience-chips">' + chipsFor(Object.keys(topics).filter(function (key) { return !primaryTopics.includes(key); })) + '</div></details><form class="ng-experience-form ng-chat-composer"><label class="ng-experience-sr" for="ng-experience-question">Sua mensagem para o assistente</label><input id="ng-experience-question" type="text" maxlength="250" autocomplete="off" placeholder="Escreva sua dúvida para a Lia…"><button type="submit" aria-label="Enviar mensagem">Enviar <span aria-hidden="true">↑</span></button></form><div class="ng-chat-footer"><p>Lia · assistente virtual NextGen.</p><button type="button" data-ng-clear-chat>Limpar conversa</button></div>');
+    var help = makeDialog('ng-experience-help', 'Ajuda NextGen', '<div class="ng-chat-log" role="log" aria-label="Conversa com a Lia" aria-live="polite" aria-relevant="additions" aria-atomic="false"></div><div class="ng-experience-chips ng-chat-shortcuts" aria-label="Perguntas sugeridas">' + chipsFor(primaryTopics) + '</div><details class="ng-chat-more"><summary>Mais perguntas</summary><div class="ng-experience-chips">' + chipsFor(moreTopics) + '</div></details><form class="ng-experience-form ng-chat-composer"><label class="ng-experience-sr" for="ng-experience-question">Sua mensagem para o assistente</label><input id="ng-experience-question" type="text" maxlength="250" autocomplete="off" placeholder="Pergunte qualquer coisa para a Lia…"><button type="submit" aria-label="Enviar mensagem">Enviar <span aria-hidden="true">↑</span></button></form><div class="ng-chat-footer"><p>Lia · assistente virtual NextGen.</p><button type="button" data-ng-clear-chat>Limpar conversa</button></div>');
     var helpTitle = help.querySelector('.ng-experience-heading h2');
     helpTitle.outerHTML = '<div class="ng-chat-agent"><img src="' + avatarURL + '" width="48" height="48" alt="Rosto ilustrado da Lia, assistente virtual"><div><h2 id="ng-experience-help-title">Ajuda NextGen</h2><p>Lia · assistente com IA</p></div></div>';
     var labels = { largerText: 'Texto maior', highContrast: 'Alto contraste', reducedMotion: 'Reduzir movimentos', underlinedLinks: 'Sublinhar links' };
@@ -188,20 +190,17 @@
       }
       bubble.append(action);
     }
-    function showNextSteps(result) {
-      var keys = result === topics.candidato ? ['cv', 'criar', 'vagas', 'cursos'] :
-        result === topics.empresa || result === topics.anunciar ? ['anunciar', 'skills', 'acessibilidade', 'candidato'] :
-          result === topics.cv || result === topics.criar || result === topics.skills ? ['skills', 'vagas', 'cursos', 'humano'] : primaryTopics;
-      help.querySelector('.ng-chat-shortcuts').innerHTML = chipsFor(keys);
-      help.querySelector('.ng-chat-more .ng-experience-chips').innerHTML = chipsFor(Object.keys(topics).filter(function (key) { return !keys.includes(key); }));
+    function showNextSteps() {
+      help.querySelector('.ng-chat-shortcuts').innerHTML = chipsFor(primaryTopics);
+      help.querySelector('.ng-chat-more .ng-experience-chips').innerHTML = chipsFor(moreTopics);
       help.querySelector('.ng-chat-more').open = false;
     }
     function startConversation() {
       if (activeController) { try { activeController.abort(); } catch (ignore) {} activeController = null; }
       conversationHistory = [];
       chatLog.replaceChildren();
-      message('assistant', 'Oi! Eu sou a Lia, sua assistente com IA da NextGen. Posso te ajudar com dicas sobre vagas, currículo, entrevistas, cursos gratuitos ou recrutamento. O que você gostaria de fazer agora — buscar uma oportunidade, se preparar ou contratar?');
-      showNextSteps(topics.boasvindas);
+      message('assistant', 'Oi! Eu sou a Lia 👋 Como posso te ajudar hoje?');
+      showNextSteps();
     }
     function pushHistory(role, content) {
       conversationHistory.push({ role: role, content: String(content || '').slice(0, 500) });
@@ -210,11 +209,13 @@
     function answer(value, label) {
       var raw = String(value || '').trim().slice(0, 250);
       if (!raw) return;
-      var isTopicShortcut = Boolean(label && topics[raw]);
+      var topicEntry = label && topics[raw] ? topics[raw] : null;
+      var userPrompt = topicEntry && topicEntry.prompt ? topicEntry.prompt : raw;
       message('user', label || raw);
       chatLog.querySelectorAll('[data-ng-answer]').forEach(function (previous) { previous.removeAttribute('data-ng-answer'); });
+      help.querySelector('.ng-chat-more').open = false;
 
-      var guard = inspectExploit(raw);
+      var guard = inspectExploit(userPrompt);
       if (guard.blocked) {
         var blockedBubble = message('assistant', guard.text, 'Lia · proteção ativa');
         blockedBubble.setAttribute('data-ng-answer', '');
@@ -225,14 +226,13 @@
 
       var endpoint = resolveApiEndpoint();
 
-      if (isTopicShortcut || !endpoint) {
+      if (!endpoint) {
         var localResult = answerFor(raw);
         var syncOutput = message('assistant', localResult.text, 'Lia · IA NextGen');
         syncOutput.setAttribute('data-ng-answer', '');
         attachAction(syncOutput, localResult);
         pushHistory('user', label || raw);
         pushHistory('assistant', localResult.text);
-        showNextSteps(localResult);
         chatLog.scrollTop = chatLog.scrollHeight;
         return;
       }
@@ -241,7 +241,7 @@
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
       activeController = controller;
       var historySnapshot = conversationHistory.slice(-10);
-      pushHistory('user', raw);
+      pushHistory('user', userPrompt);
 
       var pendingOutput = message('assistant', 'Digitando…', 'Lia · IA NextGen');
       pendingOutput.setAttribute('data-ng-answer', '');
@@ -249,7 +249,7 @@
       chatLog.scrollTop = chatLog.scrollHeight;
 
       var pagePath = root.location && root.location.pathname ? root.location.pathname.replace(/^\/+/, '') || 'index.html' : '';
-      var payloadBody = JSON.stringify({ message: raw, history: historySnapshot, page: pagePath });
+      var payloadBody = JSON.stringify({ message: userPrompt, history: historySnapshot, page: pagePath });
       var fetchOptions = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
