@@ -74,3 +74,15 @@ html.ng-x-reducedMotion *, html.ng-x-reducedMotion *::before, html.ng-x-reducedM
 @media(max-width:480px){#ng-experience-help{height:calc(100dvh - 110px);max-height:calc(100dvh - 110px);margin:auto 16px 86px auto}.ng-chat-log{padding:14px 12px}.ng-chat-message{max-width:96%}#ng-experience-help .ng-chat-composer{padding-inline:10px}#ng-experience-help .ng-chat-footer{gap:8px}#ng-experience-help .ng-chat-agent h2{font-size:.9rem}}
 @media(max-height:700px){#ng-experience-help{margin:12px 16px 12px auto;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}#ng-experience-help .ng-experience-heading{padding-block:12px}.ng-chat-log{min-height:40px}}
 html.ng-x-largerText #ng-experience-help{overflow:auto;height:auto}.ng-x-largerText .ng-chat-log{flex:none;max-height:300px;min-height:140px}.ng-x-largerText .ng-chat-footer{flex-wrap:wrap}
+/* Mobile polish for Lia chat bottom-sheet & floating launcher. */
+#ng-experience-help .ng-experience-heading{background:linear-gradient(135deg,#0f2544 0%,#1c3b63 100%)}
+.ng-chat-message{border-radius:16px;box-shadow:0 2px 8px rgba(19,37,62,.05)}
+@media(max-width:600px){
+  .ng-experience-launchers{right:14px;bottom:16px;gap:10px}
+  .ng-experience-launchers button.ng-experience-orb{width:60px;height:60px;min-height:60px;box-shadow:0 8px 24px rgba(19,37,62,.28)}
+  #ng-experience-help{width:calc(100vw - 16px);margin:auto 8px 8px;height:min(84dvh,640px);max-height:calc(100dvh - 16px);border-radius:22px;box-shadow:0 20px 60px rgba(9,26,71,.36)}
+  #ng-experience-help .ng-chat-composer input{font-size:16px;min-height:48px;padding:10px 16px}
+  #ng-experience-help .ng-chat-composer button{min-height:48px;padding:10px 16px;font-size:.82rem}
+  #ng-experience-help .ng-chat-message p{font-size:.86rem;line-height:1.65}
+  #ng-experience-help .ng-chat-shortcuts button{font-size:.74rem;padding:8px 10px;border-radius:14px}
+}

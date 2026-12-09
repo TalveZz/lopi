@@ -24,3 +24,26 @@ footer.site-footer .site-footer-grid h2{font:600 .86rem/1.5 Poppins,Arial,sans-s
 footer.site-footer nav a,footer.site-footer nav button,footer.site-footer .site-footer-bottom a{color:#d1dbe4;font-family:Poppins,Arial,sans-serif}
 header.site-header .site-audience a,header.site-header .site-desktop-nav>a,header.site-header .site-account-menu a,header.site-header .site-mobile-links a{color:var(--site-ink)}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Mobile polish: sticky translucent header, tactile card menu, and cleaner spacing. */
+@media(max-width:900px){
+  header.site-header{position:sticky;top:0;z-index:900;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 18px rgba(19,37,62,.06)}
+  .site-header-inner{padding:12px 18px;min-height:70px;gap:10px}
+  a.site-header-cta{border-radius:10px;box-shadow:0 4px 12px rgba(19,37,62,.14);transition:transform .15s ease,background-color .15s ease}
+  a.site-header-cta:active{transform:scale(.98)}
+  .site-mobile-menu>summary{border-radius:10px;background:#f7f9fb;border-color:#d4dde6;font-weight:600;color:var(--site-ink)}
+  .site-mobile-menu[open]>summary{background:#edf4e8;border-color:#b8d4a2}
+  .site-mobile-links{gap:8px;padding:12px 0 6px}
+  .site-mobile-links a,.site-mobile-links button{background:#f7f9fb;border:1px solid #e4ebf0;border-radius:12px;padding:10px 12px;font-size:.82rem;font-weight:500;transition:background-color .15s ease}
+  .site-mobile-links a:active,.site-mobile-links button:active{background:#e9f2e3}
+}
+@media(max-width:600px){
+  .site-header-inner{padding:11px 14px;min-height:66px;gap:8px}
+  a.site-brand{font-size:22px!important;min-height:42px;padding:7px 11px;border-radius:9px}
+  a.site-header-cta{font-size:.74rem;padding:9px 13px;min-height:42px}
+  .site-mobile-menu>summary{min-height:42px;padding:9px 11px;font-size:.76rem;gap:6px}
+  .site-mobile-menu>summary::after{display:inline;font-size:13px}
+  .home-employers{padding-block:12px 48px}
+  .home-employers img{border-radius:16px 38px 16px 16px;box-shadow:0 12px 28px rgba(19,37,62,.11)}
+  .home-employers .site-btn{width:100%;border-radius:12px;box-shadow:0 6px 16px rgba(19,37,62,.16)}
+  footer.site-footer{border-top-left-radius:24px;border-top-right-radius:24px;padding-top:38px}
+}

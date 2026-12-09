@@ -40,6 +40,6 @@ test('editorial image is local, descriptive, and has intrinsic dimensions', () =
 });
 test('demo limitations and AI assistant are disclosed', () => {
   assert.match(html, /anúncios são exemplos, não vagas em tempo real/);
-  assert.match(html, /protegida por soul\.md/);
+  assert.match(html, /assistente com IA da NextGen/);
   assert.match(html, /Não há envio de candidaturas a empresas/);
 });
