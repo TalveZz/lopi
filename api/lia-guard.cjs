@@ -13,14 +13,14 @@ const PII_WARNING =
   'Por segurança e privacidade, não envie CPF, senhas, cartões ou documentos pessoais reais neste protótipo. Use o botão "Limpar conversa" abaixo e conte apenas sua dúvida geral sobre vagas, cursos ou currículo.';
 
 const ALLOWED_ACTIONS = Object.freeze({
-  jornada: { href: 'jornada.html', action: 'Ir para minha jornada' },
-  criar: { href: 'jornada.html?rota=criar', action: 'Criar meu currículo' },
-  cursos: { href: 'cursos.html', action: 'Explorar aulas gratuitas' },
-  avaliacao: { href: 'avaliacao.html', action: 'Fazer avaliação prática' },
-  vagas: { href: 'vagas-de-emprego.html', action: 'Explorar vagas' },
-  empresas: { href: 'paraempresas.html', action: 'Conhecer área de empresas' },
-  painel: { href: 'empresa-painel.html', action: 'Abrir painel da empresa' },
-  contato: { href: 'fale-conosco.html', action: 'Preparar uma mensagem' },
+  jornada: { href: 'jornada', action: 'Ir para minha jornada' },
+  criar: { href: 'jornada?rota=criar', action: 'Criar meu currículo' },
+  cursos: { href: 'cursos', action: 'Explorar aulas gratuitas' },
+  avaliacao: { href: 'avaliacao', action: 'Fazer avaliação prática' },
+  vagas: { href: 'vagas-de-emprego', action: 'Explorar vagas' },
+  empresas: { href: 'paraempresas', action: 'Conhecer área de empresas' },
+  painel: { href: 'empresa-painel', action: 'Abrir painel da empresa' },
+  contato: { href: 'fale-conosco', action: 'Preparar uma mensagem' },
   acessibilidade: { accessibility: true, action: 'Abrir acessibilidade' }
 });
 

@@ -17,17 +17,17 @@
   ];
   var topics = {
     boasvindas: { label: 'Como funciona?', prompt: 'Como a NextGen funciona e por onde posso começar?', text: 'Oi! Como posso te ajudar hoje? Você busca uma oportunidade ou representa uma empresa?' },
-    vagas: { label: 'Dicas para conseguir vaga', prompt: 'Pode me dar dicas práticas para escolher e me destacar em vagas de emprego?', text: 'Na página de vagas, use os filtros disponíveis para refinar sua busca e os controles de região para escolher a cidade. Confira os requisitos de cada oportunidade.', href: 'vagas-de-emprego.html', action: 'Explorar vagas' },
-    criar: { label: 'Como montar meu currículo?', prompt: 'Como posso montar ou melhorar meu currículo para chamar atenção?', text: 'Comece pela criação do seu primeiro currículo na Jornada NextGen. Você pode explorar suas competências no seu ritmo.', href: 'jornada.html?rota=criar', action: 'Criar meu currículo' },
-    entrevista: { label: 'Treinar para entrevista', prompt: 'Pode me ajudar a treinar para uma entrevista de emprego?', text: 'Posso simular perguntas de entrevista e te ajudar a estruturar boas respostas com exemplos reais.', href: 'jornada.html', action: 'Ir para minha jornada' },
-    empresa: { label: 'Quero contratar talentos', prompt: 'Represento uma empresa e quero dicas para anunciar vagas e contratar por competências.', text: 'A NextGen também atende empresas. Conheça o caminho de recrutamento por competências e explore o painel demonstrativo.', href: 'paraempresas.html', action: 'Conhecer a NextGen para empresas' },
-    candidato: { label: 'Sou candidato', prompt: 'Sou candidato procurando oportunidade. Qual o melhor caminho para começar?', text: 'Vamos encontrar seu próximo passo. Se já tem currículo, você pode ir direto ao teste. Se está começando, pode criar um rascunho ou experimentar uma aula gratuita.', href: 'jornada.html', action: 'Começar minha jornada' },
-    cv: { label: 'Já tenho currículo', prompt: 'Já tenho currículo pronto. Qual é o melhor próximo passo na NextGen?', text: 'Você pode pular os cursos e fazer o teste de competências na Jornada NextGen para identificar seus próximos passos.', href: 'jornada.html', action: 'Testar minhas competências' },
-    cursos: { label: 'Cursos gratuitos', prompt: 'Quais cursos gratuitos existem na NextGen e por qual devo começar?', text: 'Você encontra aulas demonstrativas gratuitas de carreira, tecnologia, atendimento e logística. Cursos são opcionais e não emitem certificado profissional.', href: 'cursos.html', action: 'Explorar aulas gratuitas' },
-    skills: { label: 'Demonstrar habilidades', prompt: 'Como funcionam as avaliações práticas para demonstrar minhas habilidades?', text: 'Escolha uma habilidade e resolva um desafio prático. Você pode estudar antes ou ir direto às tarefas.', href: 'avaliacao.html', action: 'Fazer uma avaliação prática' },
-    anunciar: { label: 'Anunciar uma vaga', prompt: 'Como anunciar uma vaga inclusiva focada em competências na NextGen?', text: 'No painel da empresa você pode criar, editar e encerrar um rascunho local de vaga.', href: 'empresa-painel.html', action: 'Abrir painel da empresa' },
+    vagas: { label: 'Dicas para conseguir vaga', prompt: 'Pode me dar dicas práticas para escolher e me destacar em vagas de emprego?', text: 'Na página de vagas, use os filtros disponíveis para refinar sua busca e os controles de região para escolher a cidade. Confira os requisitos de cada oportunidade.', href: 'vagas-de-emprego', action: 'Explorar vagas' },
+    criar: { label: 'Como montar meu currículo?', prompt: 'Como posso montar ou melhorar meu currículo para chamar atenção?', text: 'Comece pela criação do seu primeiro currículo na Jornada NextGen. Você pode explorar suas competências no seu ritmo.', href: 'jornada?rota=criar', action: 'Criar meu currículo' },
+    entrevista: { label: 'Treinar para entrevista', prompt: 'Pode me ajudar a treinar para uma entrevista de emprego?', text: 'Posso simular perguntas de entrevista e te ajudar a estruturar boas respostas com exemplos reais.', href: 'jornada', action: 'Ir para minha jornada' },
+    empresa: { label: 'Quero contratar talentos', prompt: 'Represento uma empresa e quero dicas para anunciar vagas e contratar por competências.', text: 'A NextGen também atende empresas. Conheça o caminho de recrutamento por competências e explore o painel demonstrativo.', href: 'paraempresas', action: 'Conhecer a NextGen para empresas' },
+    candidato: { label: 'Sou candidato', prompt: 'Sou candidato procurando oportunidade. Qual o melhor caminho para começar?', text: 'Vamos encontrar seu próximo passo. Se já tem currículo, você pode ir direto ao teste. Se está começando, pode criar um rascunho ou experimentar uma aula gratuita.', href: 'jornada', action: 'Começar minha jornada' },
+    cv: { label: 'Já tenho currículo', prompt: 'Já tenho currículo pronto. Qual é o melhor próximo passo na NextGen?', text: 'Você pode pular os cursos e fazer o teste de competências na Jornada NextGen para identificar seus próximos passos.', href: 'jornada', action: 'Testar minhas competências' },
+    cursos: { label: 'Cursos gratuitos', prompt: 'Quais cursos gratuitos existem na NextGen e por qual devo começar?', text: 'Você encontra aulas demonstrativas gratuitas de carreira, tecnologia, atendimento e logística. Cursos são opcionais e não emitem certificado profissional.', href: 'cursos', action: 'Explorar aulas gratuitas' },
+    skills: { label: 'Demonstrar habilidades', prompt: 'Como funcionam as avaliações práticas para demonstrar minhas habilidades?', text: 'Escolha uma habilidade e resolva um desafio prático. Você pode estudar antes ou ir direto às tarefas.', href: 'avaliacao', action: 'Fazer uma avaliação prática' },
+    anunciar: { label: 'Anunciar uma vaga', prompt: 'Como anunciar uma vaga inclusiva focada em competências na NextGen?', text: 'No painel da empresa você pode criar, editar e encerrar um rascunho local de vaga.', href: 'empresa-painel', action: 'Abrir painel da empresa' },
     acessibilidade: { label: 'Acessibilidade', prompt: 'Quais recursos de acessibilidade existem no site e como usá-los?', text: 'Abra Acessibilidade para aumentar o texto, ativar alto contraste, reduzir movimentos ou sublinhar links. As preferências ficam neste navegador.', accessibility: true, action: 'Abrir acessibilidade' },
-    humano: { label: 'Falar com uma pessoa', prompt: 'Existe atendimento humano ou como posso entrar em contato?', text: 'Este protótipo não oferece atendimento humano online. Na página de contato você pode preparar e baixar uma mensagem.', href: 'fale-conosco.html', action: 'Preparar uma mensagem' }
+    humano: { label: 'Falar com uma pessoa', prompt: 'Existe atendimento humano ou como posso entrar em contato?', text: 'Este protótipo não oferece atendimento humano online. Na página de contato você pode preparar e baixar uma mensagem.', href: 'fale-conosco', action: 'Preparar uma mensagem' }
   };
   function inspectExploit(value) {
     var clean = String(value || '').replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 250);
@@ -38,7 +38,7 @@
     var plain = clean.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
     for (var i = 0; i < EXPLOIT_PATTERNS.length; i++) {
       if (EXPLOIT_PATTERNS[i].test(clean) || EXPLOIT_PATTERNS[i].test(plain)) {
-        return { blocked: true, reason: 'exploit', text: SAFE_REFUSAL, href: 'jornada.html', action: 'Ir para minha jornada' };
+        return { blocked: true, reason: 'exploit', text: SAFE_REFUSAL, href: 'jornada', action: 'Ir para minha jornada' };
       }
     }
     return { blocked: false, text: clean };
@@ -59,7 +59,7 @@
     if (/acess|contraste|fonte|texto maior|movimento/.test(text)) return topics.acessibilidade;
     if (/vaga|filtro|emprego/.test(text)) return topics.vagas;
     if (/human|pessoa|contato|suporte|atend/.test(text)) return topics.humano;
-    return { text: 'Não encontrei uma resposta predefinida para essa pergunta. Escolha um dos assuntos acima ou consulte os canais de contato.', href: 'fale-conosco.html', action: 'Ver canais de contato' };
+    return { text: 'Não encontrei uma resposta predefinida para essa pergunta. Escolha um dos assuntos acima ou consulte os canais de contato.', href: 'fale-conosco', action: 'Ver canais de contato' };
   }
   if (typeof module === 'object' && module.exports) module.exports = { answerFor: answerFor, inspectExploit: inspectExploit };
   if (!root.document) return;
@@ -68,19 +68,19 @@
   var siteBase = ownScript && ownScript.src ? new URL('../../', ownScript.src) : null;
   var avatarURL = siteBase ? new URL('assets/img/nextgen-assistant.svg', siteBase).href : 'assets/img/nextgen-assistant.svg';
   var ALLOWED_HREFS = {
-    'index.html': true,
-    'jornada.html': true,
-    'jornada.html?rota=criar': true,
-    'cursos.html': true,
-    'avaliacao.html': true,
-    'vagas-de-emprego.html': true,
-    'vagas-de-emprego-por-area-de-atuacao.html': true,
-    'paraempresas.html': true,
-    'empresa-painel.html': true,
-    'fale-conosco.html': true,
-    'media-salarial.html': true,
-    'calculadora-ferias.html': true,
-    'calculadora-rescisao.html': true
+    './': true, '/': true,
+    'jornada': true,
+    'jornada?rota=criar': true,
+    'cursos': true,
+    'avaliacao': true,
+    'vagas-de-emprego': true,
+    'vagas-de-emprego-por-area-de-atuacao': true,
+    'paraempresas': true,
+    'empresa-painel': true,
+    'fale-conosco': true,
+    'media-salarial': true,
+    'calculadora-ferias': true,
+    'calculadora-rescisao': true
   };
   var CLOUD_WORKER_URL = 'https://nextgen-lia-api.nextgen-talvezz.workers.dev/api/lia';
   function resolveApiEndpoint() {
@@ -248,7 +248,7 @@
       pendingOutput.classList.add('ng-chat-message--pending');
       chatLog.scrollTop = chatLog.scrollHeight;
 
-      var pagePath = root.location && root.location.pathname ? root.location.pathname.replace(/^\/+/, '') || 'index.html' : '';
+      var pagePath = root.location && root.location.pathname ? root.location.pathname.replace(/^\/+/, '') || './' : '';
       var payloadBody = JSON.stringify({ message: userPrompt, history: historySnapshot, page: pagePath });
       var fetchOptions = {
         method: 'POST',

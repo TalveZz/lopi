@@ -119,7 +119,7 @@
       });
       document.getElementById('job-dialog-pcd').textContent = job.pcd ? 'O anúncio original contém indicação PCD. Essa indicação não confirma adaptações nem compatibilidade individual.' : 'O anúncio original não informa indicação PCD. Isso não permite concluir se a vaga aceita ou não pessoas com deficiência.';
       const query = new URLSearchParams({ vaga:job.id, cargo:job.title, area:job.area, origem:'vagas' });
-      document.getElementById('job-dialog-prepare').href = (siteBase ? new URL('jornada.html', siteBase).href : 'jornada.html') + '?' + query;
+      document.getElementById('job-dialog-prepare').href = (siteBase ? new URL('jornada', siteBase).href : 'jornada') + '?' + query;
       dialog.showModal();
       document.getElementById('job-dialog-close').focus();
     }

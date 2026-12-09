@@ -55,14 +55,14 @@ PII_WARNING = (
 )
 
 ALLOWED_ACTIONS = {
-    "jornada": {"href": "jornada.html", "action": "Ir para minha jornada"},
-    "criar": {"href": "jornada.html?rota=criar", "action": "Criar meu currículo"},
-    "cursos": {"href": "cursos.html", "action": "Explorar aulas gratuitas"},
-    "avaliacao": {"href": "avaliacao.html", "action": "Fazer avaliação prática"},
-    "vagas": {"href": "vagas-de-emprego.html", "action": "Explorar vagas"},
-    "empresas": {"href": "paraempresas.html", "action": "Conhecer área de empresas"},
-    "painel": {"href": "empresa-painel.html", "action": "Abrir painel da empresa"},
-    "contato": {"href": "fale-conosco.html", "action": "Preparar uma mensagem"},
+    "jornada": {"href": "jornada", "action": "Ir para minha jornada"},
+    "criar": {"href": "jornada?rota=criar", "action": "Criar meu currículo"},
+    "cursos": {"href": "cursos", "action": "Explorar aulas gratuitas"},
+    "avaliacao": {"href": "avaliacao", "action": "Fazer avaliação prática"},
+    "vagas": {"href": "vagas-de-emprego", "action": "Explorar vagas"},
+    "empresas": {"href": "paraempresas", "action": "Conhecer área de empresas"},
+    "painel": {"href": "empresa-painel", "action": "Abrir painel da empresa"},
+    "contato": {"href": "fale-conosco", "action": "Preparar uma mensagem"},
     "acessibilidade": {"accessibility": True, "action": "Abrir acessibilidade"},
 }
 
@@ -380,6 +380,10 @@ class NextGenHandler(BaseHTTPRequestHandler):
             return
         if target.is_dir():
             target = target / "index.html"
+        elif not target.is_file() and target.suffix == "":
+            html_candidate = target.with_suffix(".html")
+            if html_candidate.is_file():
+                target = html_candidate
         if not target.is_file():
             self.send_error(404)
             return

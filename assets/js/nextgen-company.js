@@ -8,7 +8,7 @@ const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));re
 const clean=(value,max)=>typeof value==='string'?value.trim().slice(0,max):'';
 const node=(tag,text,cls)=>{const element=document.createElement(tag);if(text!==undefined)element.textContent=text;if(cls)element.className=cls;return element;};
 const setup=$('#company-setup');
-if(setup)setup.addEventListener('submit',event=>{event.preventDefault();const name=clean($('#demo-name').value,80);const out=$('#setup-status');if(name.length<2){out.textContent='Use pelo menos 2 caracteres para o nome fictício.';out.dataset.error='true';return;}if(!$('#demo-consent').checked)return;if(!write(PROFILE_KEY,{name})){out.textContent='Armazenamento local indisponível. Você pode explorar sem configurar pelo link abaixo.';out.dataset.error='true';return;}location.href='empresa-painel.html';});
+if(setup)setup.addEventListener('submit',event=>{event.preventDefault();const name=clean($('#demo-name').value,80);const out=$('#setup-status');if(name.length<2){out.textContent='Use pelo menos 2 caracteres para o nome fictício.';out.dataset.error='true';return;}if(!$('#demo-consent').checked)return;if(!write(PROFILE_KEY,{name})){out.textContent='Armazenamento local indisponível. Você pode explorar sem configurar pelo link abaixo.';out.dataset.error='true';return;}location.href='empresa-painel';});
 const form=$('#job-form');
 if(!form)return;
 let raw=read(JOB_KEY,[]);

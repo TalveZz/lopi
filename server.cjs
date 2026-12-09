@@ -231,6 +231,8 @@ function serveStatic(req, res, pathname) {
   let finalPath = target;
   if (fs.existsSync(finalPath) && fs.statSync(finalPath).isDirectory()) {
     finalPath = path.join(finalPath, 'index.html');
+  } else if (!fs.existsSync(finalPath) && !path.extname(finalPath) && fs.existsSync(finalPath + '.html')) {
+    finalPath = finalPath + '.html';
   }
   if (!fs.existsSync(finalPath) || !fs.statSync(finalPath).isFile()) {
     res.writeHead(404);

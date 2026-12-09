@@ -21,7 +21,7 @@
       help.addEventListener('click',function(){
         var opener=document.querySelector('#ng-experience-launchers [data-ng-help]');
         if(opener) opener.click();
-        else root.location.href='jornada.html';
+        else root.location.href='jornada';
       });
     }
     if(!form || form.dataset.toolsReady) return;
