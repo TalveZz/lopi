@@ -300,6 +300,41 @@ export default {
     if (url.pathname === '/api/lia/health' && request.method === 'GET') {
       return jsonResponse(200, { ok: true, agent: 'Lia', model: env.NVIDIA_MODEL || MODEL_ID }, origin);
     }
+    if (url.pathname === '/api/lia/suggestions' && request.method === 'GET') {
+      if (origin && !ALLOWED_ORIGINS.has(origin)) {
+        return jsonResponse(403, { error: 'Origem não autorizada.' }, origin);
+      }
+      const apiKey = env && env.NVIDIA_API_KEY;
+      if (!apiKey) return jsonResponse(200, { suggestions: DEFAULT_SUGGESTIONS }, origin);
+      const model = (env && env.NVIDIA_MODEL) || MODEL_ID;
+      const safePage = normalizeText(url.searchParams.get('page')).replace(/[^a-zA-Z0-9/_=.-]/g, '').slice(0, 60) || './';
+      try {
+        const upstream = await fetch(NVIDIA_ENDPOINT, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model,
+            response_format: { type: 'json_object' },
+            messages: [
+              {
+                role: 'system',
+                content:
+                  'Gere 3 perguntas/pedidos curtos e variados em pt-BR (máx 42 caracteres cada) para um visitante da NextGen clicar no chat da Lia. Inclua 1 dica de vaga/carreira, 1 ação útil para a página atual e 1 ideia criativa de personalização do site (ex: modo escuro, guia personalizado, cor). Nunca mencione .html. Retorne APENAS JSON: {"suggestions":["...","...","..."]}.'
+              },
+              { role: 'user', content: `Página atual: ${safePage}.` }
+            ],
+            temperature: 0.8,
+            max_tokens: 140
+          })
+        });
+        if (!upstream.ok) return jsonResponse(200, { suggestions: DEFAULT_SUGGESTIONS }, origin);
+        const data = await upstream.json();
+        const parsed = parseModelResponse(data?.choices?.[0]?.message?.content || '');
+        return jsonResponse(200, { suggestions: parsed.suggestions }, origin);
+      } catch {
+        return jsonResponse(200, { suggestions: DEFAULT_SUGGESTIONS }, origin);
+      }
+    }
     if (url.pathname !== '/api/lia' || request.method !== 'POST') {
       return jsonResponse(404, { error: 'Rota não encontrada.' }, origin);
     }

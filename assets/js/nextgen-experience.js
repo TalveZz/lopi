@@ -90,6 +90,7 @@
   var ALLOWED_THEMES = ['default', 'dark', 'ocean', 'emerald', 'purple', 'warm', 'minimal'];
   var CLOUD_WORKER_URL = 'https://nextgen-lia-api.nextgen-talvezz.workers.dev/api/lia';
   var MODEL_STORAGE_KEY = 'ng-lia-site-model-v1';
+  var CHAT_STORAGE_KEY = 'ng-lia-chat-state-v1';
 
   function resolveApiEndpoint() {
     if (root.NEXTGEN_LIA_API_URL === false) return '';
@@ -172,6 +173,12 @@
       dialog.innerHTML = '<div class="ng-experience-heading"><h2 id="' + id + '-title">' + title + '</h2><div class="ng-chat-header-actions"><button type="button" data-ng-close aria-label="Fechar ' + title + '">Fechar</button></div></div>' + body;
       document.body.appendChild(dialog);
       dialog.querySelector('[data-ng-close]').addEventListener('click', function () { dialog.close(); });
+      dialog.addEventListener('click', function (event) {
+        if (event.target !== dialog) return;
+        var rect = dialog.getBoundingClientRect();
+        var inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+        if (!inside) dialog.close();
+      });
       dialog.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') { event.preventDefault(); dialog.close(); }
       });
@@ -213,6 +220,7 @@
     }
     sizeToggle.addEventListener('click', function () {
       setExpanded(!help.classList.contains('ng-chat--expanded'));
+      saveChatState();
     });
 
     var labels = { largerText: 'Texto maior', highContrast: 'Alto contraste', reducedMotion: 'Reduzir movimentos', underlinedLinks: 'Sublinhar links' };
@@ -359,23 +367,67 @@
       [help, accessibility].forEach(function (other) { if (other.open) other.close(); });
       dialog.ngOpener = opener;
       dialog.showModal();
+      if (dialog === help && chatLog) chatLog.scrollTop = chatLog.scrollHeight;
       dialog.querySelector('[data-ng-close]').focus();
     }
 
     var chatLog = help.querySelector('.ng-chat-log');
     var shortcutsBox = help.querySelector('.ng-chat-shortcuts');
     var conversationHistory = [];
+    var chatRecords = [];
+    var currentSuggestions = [];
     var activeController = null;
 
-    function renderSuggestions(list) {
-      var items = Array.isArray(list) && list.length ? list.slice(0, 3) : INITIAL_SUGGESTIONS;
+    function saveChatState() {
+      try {
+        root.sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify({
+          records: chatRecords.slice(-24),
+          history: conversationHistory.slice(-10),
+          suggestions: currentSuggestions.slice(0, 3),
+          expanded: help.classList.contains('ng-chat--expanded')
+        }));
+      } catch (ignore) {}
+    }
+
+    function renderSuggestions(list, loading) {
       shortcutsBox.replaceChildren();
+      if (loading) {
+        var loadingBtn = document.createElement('button');
+        loadingBtn.type = 'button';
+        loadingBtn.disabled = true;
+        loadingBtn.textContent = 'Gerando sugestões…';
+        shortcutsBox.append(loadingBtn);
+        return;
+      }
+      var items = Array.isArray(list) && list.length ? list.slice(0, 3) : INITIAL_SUGGESTIONS;
+      currentSuggestions = items.slice();
       items.forEach(function (label) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.setAttribute('data-ng-suggestion', label);
         btn.textContent = label;
         shortcutsBox.append(btn);
+      });
+      saveChatState();
+    }
+
+    function fetchLiveSuggestions() {
+      var endpoint = resolveApiEndpoint();
+      if (!endpoint) { renderSuggestions(INITIAL_SUGGESTIONS); return; }
+      renderSuggestions([], true);
+      var pagePath = root.location && root.location.pathname ? root.location.pathname.replace(/^\/+/, '') || './' : './';
+      var sugUrl = endpoint.replace(/\/+$/, '') + '/suggestions?page=' + encodeURIComponent(pagePath);
+      var cloudSugUrl = CLOUD_WORKER_URL + '/suggestions?page=' + encodeURIComponent(pagePath);
+      root.fetch(sugUrl).then(function (resp) {
+        if ((!resp || !resp.ok) && endpoint === '/api/lia') return root.fetch(cloudSugUrl);
+        return resp;
+      }).then(function (resp) {
+        if (!resp || !resp.ok) throw new Error('no_suggestions');
+        return resp.json();
+      }).then(function (data) {
+        renderSuggestions(data && Array.isArray(data.suggestions) ? data.suggestions : INITIAL_SUGGESTIONS);
+      }).catch(function () {
+        renderSuggestions(INITIAL_SUGGESTIONS);
       });
     }
 
@@ -432,13 +484,45 @@
       if (row.childNodes.length) bubble.append(row);
     }
 
-    function startConversation() {
+    function startConversation(clearStorage) {
       if (activeController) { try { activeController.abort(); } catch (ignore) {} activeController = null; }
       conversationHistory = [];
+      chatRecords = [];
+      currentSuggestions = [];
       setExpanded(false);
       chatLog.replaceChildren();
-      message('assistant', 'Oi! Eu sou a Lia 👋 Posso te ajudar com vagas, currículo ou moldar o site do seu jeito.');
-      renderSuggestions(INITIAL_SUGGESTIONS);
+      var greeting = 'Oi! Eu sou a Lia 👋 Posso te ajudar com vagas, currículo ou moldar o site do seu jeito.';
+      message('assistant', greeting);
+      chatRecords.push({ role: 'assistant', text: greeting });
+      if (clearStorage) {
+        try { root.sessionStorage.removeItem(CHAT_STORAGE_KEY); } catch (ignore) {}
+      }
+      fetchLiveSuggestions();
+    }
+
+    function restoreConversation() {
+      try {
+        var saved = JSON.parse(root.sessionStorage.getItem(CHAT_STORAGE_KEY) || 'null');
+        if (!saved || !Array.isArray(saved.records) || !saved.records.length) return false;
+        chatLog.replaceChildren();
+        chatRecords = saved.records.slice(-24);
+        conversationHistory = Array.isArray(saved.history) ? saved.history.slice(-10) : [];
+        chatRecords.forEach(function (rec, idx) {
+          var bubble = message(rec.role === 'user' ? 'user' : 'assistant', rec.text);
+          if (idx === chatRecords.length - 1 && rec.role === 'assistant') bubble.setAttribute('data-ng-answer', '');
+          if (rec.role === 'assistant') attachActions(bubble, rec.meta || null, Boolean(rec.uiApplied));
+        });
+        setExpanded(Boolean(saved.expanded));
+        if (Array.isArray(saved.suggestions) && saved.suggestions.length) {
+          renderSuggestions(saved.suggestions);
+        } else {
+          fetchLiveSuggestions();
+        }
+        chatLog.scrollTop = chatLog.scrollHeight;
+        return true;
+      } catch (ignore) {
+        return false;
+      }
     }
 
     function pushHistory(role, content) {
@@ -450,14 +534,18 @@
       var raw = String(value || '').trim().slice(0, 250);
       if (!raw) return;
       message('user', label || raw);
+      chatRecords.push({ role: 'user', text: label || raw });
       chatLog.querySelectorAll('[data-ng-answer]').forEach(function (previous) { previous.removeAttribute('data-ng-answer'); });
       setExpanded(true);
+      saveChatState();
 
       var guard = inspectExploit(raw);
       if (guard.blocked) {
         var blockedBubble = message('assistant', guard.text, 'Lia');
         blockedBubble.setAttribute('data-ng-answer', '');
         attachActions(blockedBubble, guard, false);
+        chatRecords.push({ role: 'assistant', text: guard.text, meta: { action: guard.action, href: guard.href } });
+        saveChatState();
         chatLog.scrollTop = chatLog.scrollHeight;
         return;
       }
@@ -470,6 +558,8 @@
         attachActions(syncOutput, localResult, false);
         pushHistory('user', label || raw);
         pushHistory('assistant', localResult.text);
+        chatRecords.push({ role: 'assistant', text: localResult.text, meta: { action: localResult.action, href: localResult.href, accessibility: localResult.accessibility } });
+        saveChatState();
         chatLog.scrollTop = chatLog.scrollHeight;
         return;
       }
@@ -509,22 +599,33 @@
         renderFormattedBody(pendingOutput.querySelector('.ng-chat-body'), safeText);
         var uiApplied = applySiteModel(data && data.ui, true);
         attachActions(pendingOutput, data, uiApplied);
+        chatRecords.push({
+          role: 'assistant',
+          text: safeText,
+          uiApplied: uiApplied,
+          meta: data && (data.action || data.accessibility) ? { action: data.action, href: data.href, accessibility: data.accessibility } : null
+        });
+        pushHistory('assistant', safeText);
         if (data && Array.isArray(data.suggestions) && data.suggestions.length) {
           renderSuggestions(data.suggestions);
+        } else {
+          saveChatState();
         }
-        pushHistory('assistant', safeText);
         chatLog.scrollTop = chatLog.scrollHeight;
       }).catch(function (err) {
         if (err && err.name === 'AbortError') return;
         if (!pendingOutput.isConnected) return;
         pendingOutput.classList.remove('ng-chat-message--pending');
-        renderFormattedBody(pendingOutput.querySelector('.ng-chat-body'), 'Não consegui conectar à IA agora. Tente novamente em instantes.');
+        var errText = 'Não consegui conectar à IA agora. Tente novamente em instantes.';
+        renderFormattedBody(pendingOutput.querySelector('.ng-chat-body'), errText);
+        chatRecords.push({ role: 'assistant', text: errText });
+        saveChatState();
       });
     }
 
-    startConversation();
+    if (!restoreConversation()) startConversation(false);
     help.querySelector('[data-ng-clear-chat]').addEventListener('click', function () {
-      startConversation();
+      startConversation(true);
       help.querySelector('input').value = '';
       help.querySelector('input').focus();
     });
