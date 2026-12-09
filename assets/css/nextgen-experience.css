@@ -75,14 +75,72 @@ html.ng-x-reducedMotion *, html.ng-x-reducedMotion *::before, html.ng-x-reducedM
 @media(max-height:700px){#ng-experience-help{margin:12px 16px 12px auto;height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}#ng-experience-help .ng-experience-heading{padding-block:12px}.ng-chat-log{min-height:40px}}
 html.ng-x-largerText #ng-experience-help{overflow:auto;height:auto}.ng-x-largerText .ng-chat-log{flex:none;max-height:300px;min-height:140px}.ng-x-largerText .ng-chat-footer{flex-wrap:wrap}
 /* Mobile polish for Lia chat bottom-sheet & floating launcher. */
+#ng-experience-help{transition:width .24s ease,height .24s ease,max-height .24s ease,margin .24s ease,border-radius .24s ease}
 #ng-experience-help .ng-experience-heading{background:linear-gradient(135deg,#0f2544 0%,#1c3b63 100%)}
+.ng-chat-header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#ng-experience-help .ng-chat-size-btn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);font-size:.7rem;min-height:40px;padding:6px 11px;border-radius:10px}
+#ng-experience-help .ng-chat-size-btn:hover{background:rgba(255,255,255,.22);color:#fff}
+#ng-experience-help.ng-chat--expanded{width:min(820px,calc(100vw - 32px));height:min(86dvh,740px);max-height:calc(100dvh - 32px);margin:auto;border-radius:22px;box-shadow:0 24px 80px rgba(9,26,71,.38)}
+#ng-experience-help.ng-chat--expanded .ng-chat-log{padding:22px 24px;gap:16px}
+#ng-experience-help.ng-chat--expanded .ng-chat-message{max-width:78%;padding:14px 18px}
+#ng-experience-help.ng-chat--expanded .ng-chat-message p,#ng-experience-help.ng-chat--expanded .ng-chat-list li{font-size:.9rem;line-height:1.65}
 .ng-chat-message{border-radius:16px;box-shadow:0 2px 8px rgba(19,37,62,.05)}
+.ng-chat-body{display:grid;gap:7px;margin-top:4px}
+#ng-experience-help .ng-chat-body p{margin:0;font-size:.84rem;line-height:1.6;color:inherit}
+.ng-chat-list{margin:2px 0 0;padding-left:18px;display:grid;gap:5px}
+.ng-chat-list li{font-size:.83rem;line-height:1.55;color:inherit}
+.ng-chat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#ng-experience-help .ng-chat-actions a,#ng-experience-help .ng-chat-actions button{margin-top:0;min-height:38px;padding:6px 12px;border-radius:10px;font-size:.76rem;text-decoration:none}
+#ng-experience-help .ng-chat-action-pill{background:#13253e;color:#fff;border-color:#13253e}
+#ng-experience-help .ng-chat-action-pill:hover{background:#234066;color:#fff}
+#ng-experience-help .ng-chat-action-subtle{background:#f3f6f9;color:#13253e;border-color:#c8d3de}
+#ng-experience-help .ng-chat-shortcuts{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px 8px;margin:0;background:#fff;border-top:1px solid #e6ecf1}
+#ng-experience-help .ng-chat-shortcuts button{min-height:36px;font-size:.74rem;font-weight:500;border:1px solid #c9d5e0;border-radius:999px;padding:6px 13px;background:#f7f9fb;color:#13253e;line-height:1.35}
+#ng-experience-help .ng-chat-shortcuts button:hover{background:#e9f2e3;border-color:#a8c890}
+/* Live AI-generated Spotlight card & dynamic site themes */
+.ng-lia-spotlight{width:min(1216px,calc(100% - 36px));margin:20px auto 12px;padding:24px;border-radius:20px;background:linear-gradient(135deg,#0f2544 0%,#1d3d6d 100%);color:#fff;box-shadow:0 16px 40px rgba(9,26,71,.2);border:1px solid rgba(255,255,255,.14);font-family:Poppins,Arial,sans-serif}
+.ng-lia-spotlight-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.ng-lia-spotlight-eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#b6e38b}
+.ng-lia-spotlight-reset{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:5px 12px;font-size:.72rem;min-height:34px;cursor:pointer}
+.ng-lia-spotlight h2{margin:0 0 8px;color:#fff!important;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.25}
+.ng-lia-spotlight-desc{margin:0 0 14px;color:#dbe5f2;font-size:.9rem;line-height:1.6}
+.ng-lia-spotlight-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.ng-lia-spotlight-list label{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.09);cursor:pointer;font-size:.86rem;line-height:1.5;color:#fff}
+.ng-lia-spotlight-list input[type="checkbox"]{margin-top:3px;width:17px;height:17px;accent-color:#b6e38b;flex-shrink:0}
+.ng-lia-spotlight-list input:checked+span{text-decoration:line-through;opacity:.72}
+.ng-lia-spotlight-actions{display:flex;flex-wrap:wrap;gap:10px}
+.ng-lia-spotlight-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--ng-custom-accent,#ff8b43);color:#091a47!important;font-weight:700;font-size:.86rem;text-decoration:none}
+.ng-lia-spotlight-edit{min-height:44px;padding:10px 16px;border-radius:12px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);font-size:.82rem;font-weight:600;cursor:pointer}
+/* Safe dynamic site themes controlled by Lia */
+html.ng-theme-dark body{background:#0b1320!important;color:#edf2f7!important}
+html.ng-theme-dark header.site-header{background:rgba(15,24,38,.94)!important;border-color:#24344d!important}
+html.ng-theme-dark header.site-header a:not(.site-brand):not(.site-header-cta),html.ng-theme-dark .site-account>summary,html.ng-theme-dark .site-mobile-menu>summary{color:#edf2f7!important}
+html.ng-theme-dark .site-mobile-menu>summary,html.ng-theme-dark .site-mobile-links a,html.ng-theme-dark .site-mobile-links button{background:#152236!important;border-color:#283b57!important;color:#edf2f7!important}
+html.ng-theme-dark h1,html.ng-theme-dark h2,html.ng-theme-dark h3{color:#f4f7fb!important}
+html.ng-theme-dark p,html.ng-theme-dark .home-lead,html.ng-theme-dark .home-path-footnote{color:#c4d1e0!important}
+html.ng-theme-dark .home-path,html.ng-theme-dark .home-steps li,html.ng-theme-dark .site-panel,html.ng-theme-dark .course-card{background:#132033!important;border-color:#263954!important;color:#edf2f7!important}
+html.ng-theme-dark .home-editorial figcaption{background:#17263d!important;color:#f4f7fb!important}
+html.ng-theme-dark .home-text-link,html.ng-theme-dark .home-path-tag{background:#182942!important;border-color:#2c4263!important;color:#f4f7fb!important}
+html.ng-theme-dark .home-button-outline{color:#edf2f7!important;border-color:#8fa6c2!important}
+html.ng-theme-ocean .home-search,html.ng-theme-ocean .home-support,html.ng-theme-ocean .ng-lia-spotlight{background:linear-gradient(135deg,#082f49 0%,#0369a1 100%)!important}
+html.ng-theme-emerald .home-search,html.ng-theme-emerald .home-support,html.ng-theme-emerald .ng-lia-spotlight{background:linear-gradient(135deg,#064e3b 0%,#047857 100%)!important}
+html.ng-theme-purple .home-search,html.ng-theme-purple .home-support,html.ng-theme-purple .ng-lia-spotlight{background:linear-gradient(135deg,#2e1065 0%,#6d28d9 100%)!important}
+html.ng-theme-warm body{background:#fbf7f2!important}
+html.ng-theme-minimal .home-editorial,html.ng-theme-minimal .home-employers img{display:none!important}
+html.ng-scale-large{font-size:114%}
+html.ng-scale-xlarge{font-size:126%}
+html[style*="--ng-custom-accent"] .home-button-orange,html[style*="--ng-custom-accent"] .ng-lia-spotlight-cta{background:var(--ng-custom-accent)!important;color:#091a47!important}
 @media(max-width:600px){
   .ng-experience-launchers{right:14px;bottom:16px;gap:10px}
   .ng-experience-launchers button.ng-experience-orb{width:60px;height:60px;min-height:60px;box-shadow:0 8px 24px rgba(19,37,62,.28)}
-  #ng-experience-help{width:calc(100vw - 16px);margin:auto 8px 8px;height:min(84dvh,640px);max-height:calc(100dvh - 16px);border-radius:22px;box-shadow:0 20px 60px rgba(9,26,71,.36)}
+  #ng-experience-help{width:calc(100vw - 16px);margin:auto 8px 8px;height:min(72dvh,540px);max-height:calc(100dvh - 16px);border-radius:22px;box-shadow:0 20px 60px rgba(9,26,71,.36)}
+  #ng-experience-help.ng-chat--expanded{width:calc(100vw - 10px);margin:auto 5px 5px;height:92dvh;max-height:calc(100dvh - 10px);border-radius:20px}
+  #ng-experience-help.ng-chat--expanded .ng-chat-log{padding:16px 14px}
+  #ng-experience-help.ng-chat--expanded .ng-chat-message{max-width:94%;padding:12px 14px}
   #ng-experience-help .ng-chat-composer input{font-size:16px;min-height:48px;padding:10px 16px}
   #ng-experience-help .ng-chat-composer button{min-height:48px;padding:10px 16px;font-size:.82rem}
-  #ng-experience-help .ng-chat-message p{font-size:.86rem;line-height:1.65}
-  #ng-experience-help .ng-chat-shortcuts button{font-size:.74rem;padding:8px 10px;border-radius:14px}
+  #ng-experience-help .ng-chat-shortcuts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #ng-experience-help .ng-chat-shortcuts::-webkit-scrollbar{display:none}
+  #ng-experience-help .ng-chat-shortcuts button{white-space:nowrap;flex-shrink:0}
+  .ng-lia-spotlight{width:calc(100% - 28px);padding:20px 18px;border-radius:18px}
 }
