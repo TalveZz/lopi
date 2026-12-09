@@ -179,9 +179,9 @@ async function handleLiaChat(req, res) {
       body: JSON.stringify({
         model: MODEL_ID,
         messages,
-        temperature: 0.25,
-        top_p: 0.85,
-        max_tokens: 320
+        temperature: 0.45,
+        top_p: 0.9,
+        max_tokens: 480
       }),
       signal: controller.signal
     });

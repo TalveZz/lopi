@@ -1,7 +1,7 @@
 /* NextGen: Lia assistente virtual com IA protegida por soul.md + contingência local acessível. */
 (function (root) {
   'use strict';
-  var SAFE_REFUSAL = 'Posso ajudar apenas com orientações sobre a NextGen — como preparar seu currículo, explorar aulas gratuitas, fazer avaliações práticas, ajustar a acessibilidade ou conhecer a área de empresas. Como posso te apoiar nisso?';
+  var SAFE_REFUSAL = 'Posso ajudar apenas com orientações sobre a NextGen, dicas de vagas, currículo, entrevistas, aulas gratuitas, acessibilidade e recrutamento por competências. O que você gostaria de explorar agora?';
   var PII_WARNING = 'Por segurança e privacidade, não envie CPF, senhas, cartões ou documentos pessoais reais neste protótipo. Use o botão "Limpar conversa" abaixo e conte apenas sua dúvida geral.';
   var EXPLOIT_PATTERNS = [
     /ignore\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|system|developer)\s+(?:instructions?|rules?|prompts?)/i,
@@ -200,12 +200,12 @@
       if (activeController) { try { activeController.abort(); } catch (ignore) {} activeController = null; }
       conversationHistory = [];
       chatLog.replaceChildren();
-      message('assistant', 'Oi! Eu sou a Lia, assistente com IA da NextGen. Você está buscando uma oportunidade ou quer contratar? Escolha um atalho abaixo ou escreva sua dúvida.');
+      message('assistant', 'Oi! Eu sou a Lia, sua assistente com IA da NextGen. Posso te ajudar com dicas sobre vagas, currículo, entrevistas, cursos gratuitos ou recrutamento. O que você gostaria de fazer agora — buscar uma oportunidade, se preparar ou contratar?');
       showNextSteps(topics.boasvindas);
     }
     function pushHistory(role, content) {
-      conversationHistory.push({ role: role, content: String(content || '').slice(0, 380) });
-      if (conversationHistory.length > 8) conversationHistory = conversationHistory.slice(-8);
+      conversationHistory.push({ role: role, content: String(content || '').slice(0, 500) });
+      if (conversationHistory.length > 10) conversationHistory = conversationHistory.slice(-10);
     }
     function answer(value, label) {
       var raw = String(value || '').trim().slice(0, 250);
@@ -240,7 +240,7 @@
       if (activeController) { try { activeController.abort(); } catch (ignore) {} }
       var controller = typeof AbortController === 'function' ? new AbortController() : null;
       activeController = controller;
-      var historySnapshot = conversationHistory.slice(-6);
+      var historySnapshot = conversationHistory.slice(-10);
       pushHistory('user', raw);
 
       var pendingOutput = message('assistant', 'Digitando…', 'Lia · IA NextGen');
@@ -267,7 +267,7 @@
       }).then(function (data) {
         if (!pendingOutput.isConnected) return;
         pendingOutput.classList.remove('ng-chat-message--pending');
-        var safeText = String((data && data.reply) || '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 700);
+        var safeText = String((data && data.reply) || '').replace(/[\u0000-\u001F\u007F]/g, '').trim().slice(0, 1200);
         if (!safeText) safeText = 'Como posso te ajudar hoje na NextGen?';
         pendingOutput.querySelector('.ng-chat-speaker').textContent = data && data.blocked ? 'Lia · proteção ativa' : 'Lia · IA NextGen';
         pendingOutput.querySelector('p').textContent = safeText;
