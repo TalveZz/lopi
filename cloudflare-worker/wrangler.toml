@@ -11,7 +11,7 @@ enabled = true
 head_sampling_rate = 1
 
 [vars]
-NVIDIA_MODEL = "nvidia/nemotron-3.5-bolt-e4b"
+NVIDIA_MODEL = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
 # Para configurar ou rotacionar a chave como Secret encriptado na Cloudflare:
 # npx wrangler secret put NVIDIA_API_KEY

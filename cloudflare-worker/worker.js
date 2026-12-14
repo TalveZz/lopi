@@ -1,7 +1,53 @@
 /* Cloudflare Worker for NextGen Lia AI (concise JSON responses, live suggestions, safe UI modeling & anti-exploit). */
 
-const MODEL_ID = 'nvidia/nemotron-3.5-bolt-e4b';
+const MODEL_ID = 'nvidia/nemotron-3.5-lightning-30b-a3b';
+const MODEL_POOL = [
+  { id: 'nvidia/nemotron-3.5-lightning-30b-a3b', extra: { chat_template_kwargs: { enable_thinking: false } } },
+  { id: 'minimaxai/minimax-m3.1-flash', extra: { chat_template_kwargs: { enable_thinking: false } } },
+  { id: 'nvidia/nemotron-3.5-bolt-e4b', extra: {} },
+  { id: 'mistralai/mistral-large-4-1t-a52b', extra: { chat_template_kwargs: { enable_thinking: false } } }
+];
 const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
+
+async function callNvidiaWithFailover(apiKey, preferredModel, messages, temperature, maxTokens) {
+  const ordered = [];
+  if (preferredModel) {
+    const match = MODEL_POOL.find(m => m.id === preferredModel);
+    ordered.push(match || { id: preferredModel, extra: { chat_template_kwargs: { enable_thinking: false } } });
+  }
+  for (const m of MODEL_POOL) {
+    if (!ordered.some(x => x.id === m.id)) ordered.push(m);
+  }
+  let lastStatus = 502;
+  for (const entry of ordered) {
+    try {
+      const upstream = await fetch(NVIDIA_ENDPOINT, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: entry.id,
+          response_format: { type: 'json_object' },
+          messages,
+          temperature,
+          top_p: 0.9,
+          max_tokens: maxTokens,
+          ...entry.extra
+        })
+      });
+      if (!upstream.ok) {
+        lastStatus = upstream.status;
+        console.log(JSON.stringify({ event: 'lia_model_failover', model: entry.id, status: upstream.status }));
+        continue;
+      }
+      const data = await upstream.json();
+      const rawContent = data?.choices?.[0]?.message?.content || '';
+      if (rawContent.trim()) return { ok: true, model: entry.id, rawContent };
+    } catch (err) {
+      console.log(JSON.stringify({ event: 'lia_model_error', model: entry.id, error: String(err?.message || err) }));
+    }
+  }
+  return { ok: false, status: lastStatus };
+}
 
 const SOUL_MD = `Você é a Lia, assistente com IA da NextGen (next-gen.online), plataforma demonstrativa gratuita de preparação profissional, inclusão (jovens e PCD), cursos e recrutamento por competências.
 
@@ -309,28 +355,23 @@ export default {
       const model = (env && env.NVIDIA_MODEL) || MODEL_ID;
       const safePage = normalizeText(url.searchParams.get('page')).replace(/[^a-zA-Z0-9/_=.-]/g, '').slice(0, 60) || './';
       try {
-        const upstream = await fetch(NVIDIA_ENDPOINT, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            model,
-            response_format: { type: 'json_object' },
-            messages: [
-              {
-                role: 'system',
-                content:
-                  'Gere 3 perguntas/pedidos curtos e variados em pt-BR (máx 42 caracteres cada) para um visitante da NextGen clicar no chat da Lia. Inclua 1 dica de vaga/carreira, 1 ação útil para a página atual e 1 ideia criativa de personalização do site (ex: modo escuro, guia personalizado, cor). Nunca mencione .html. Retorne APENAS JSON: {"suggestions":["...","...","..."]}.'
-              },
-              { role: 'user', content: `Página atual: ${safePage}.` }
-            ],
-            temperature: 0.8,
-            max_tokens: 140
-          })
-        });
-        if (!upstream.ok) return jsonResponse(200, { suggestions: DEFAULT_SUGGESTIONS }, origin);
-        const data = await upstream.json();
-        const parsed = parseModelResponse(data?.choices?.[0]?.message?.content || '');
-        return jsonResponse(200, { suggestions: parsed.suggestions }, origin);
+        const res = await callNvidiaWithFailover(
+          apiKey,
+          model,
+          [
+            {
+              role: 'system',
+              content:
+                'Gere 3 perguntas/pedidos curtos e variados em pt-BR (máx 42 caracteres cada) para um visitante da NextGen clicar no chat da Lia. Inclua 1 dica de vaga/carreira, 1 ação útil para a página atual e 1 ideia criativa de personalização do site (ex: modo escuro, guia personalizado, cor). Nunca mencione .html. Retorne APENAS JSON: {"suggestions":["...","...","..."]}.'
+            },
+            { role: 'user', content: `Página atual: ${safePage}.` }
+          ],
+          0.75,
+          160
+        );
+        if (!res.ok) return jsonResponse(200, { suggestions: DEFAULT_SUGGESTIONS }, origin);
+        const parsed = parseModelResponse(res.rawContent);
+        return jsonResponse(200, { suggestions: parsed.suggestions, model: res.model }, origin);
       } catch {
         return jsonResponse(200, { suggestions: DEFAULT_SUGGESTIONS }, origin);
       }
@@ -385,41 +426,19 @@ export default {
       { role: 'user', content: check.clean }
     ];
 
-    try {
-      const upstream = await fetch(NVIDIA_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          model,
-          response_format: { type: 'json_object' },
-          messages,
-          temperature: 0.4,
-          top_p: 0.9,
-          max_tokens: 460
-        })
-      });
-      if (!upstream.ok) {
-        console.log(JSON.stringify({ event: 'lia_upstream_error', status: upstream.status }));
-        return jsonResponse(502, { error: 'Falha temporária ao consultar o modelo da Lia.' }, origin);
-      }
-      const data = await upstream.json();
-      const rawContent = data?.choices?.[0]?.message?.content || '';
-      const parsed = parseModelResponse(rawContent);
-      const meta = inferAction(check.clean, parsed.reply, parsed.ui);
-      console.log(JSON.stringify({ event: 'lia_ok', model, page: safePage, hasUi: Boolean(parsed.ui) }));
-      return jsonResponse(200, {
-        reply: parsed.reply,
-        suggestions: parsed.suggestions,
-        ui: parsed.ui,
-        model,
-        ...(meta || {})
-      }, origin);
-    } catch (err) {
-      console.log(JSON.stringify({ event: 'lia_timeout', error: String(err?.message || err) }));
-      return jsonResponse(504, { error: 'Tempo limite ao consultar a IA da Lia.' }, origin);
+    const res = await callNvidiaWithFailover(apiKey, model, messages, 0.4, 460);
+    if (!res.ok) {
+      return jsonResponse(502, { error: 'Falha temporária ao consultar o modelo da Lia.' }, origin);
     }
+    const parsed = parseModelResponse(res.rawContent);
+    const meta = inferAction(check.clean, parsed.reply, parsed.ui);
+    console.log(JSON.stringify({ event: 'lia_ok', model: res.model, page: safePage, hasUi: Boolean(parsed.ui) }));
+    return jsonResponse(200, {
+      reply: parsed.reply,
+      suggestions: parsed.suggestions,
+      ui: parsed.ui,
+      model: res.model,
+      ...(meta || {})
+    }, origin);
   }
 };

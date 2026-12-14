@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const MODEL_ID = process.env.NVIDIA_MODEL || 'nvidia/nemotron-3.5-bolt-e4b';
+const MODEL_ID = process.env.NVIDIA_MODEL || 'nvidia/nemotron-3.5-lightning-30b-a3b';
 const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
 const SAFE_REFUSAL =

@@ -37,7 +37,7 @@ load_dotenv()
 
 PORT = int(os.environ.get("PORT", "4173"))
 HOST = os.environ.get("HOST", "127.0.0.1")
-MODEL_ID = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b")
+MODEL_ID = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 NVIDIA_ENDPOINT = "https://integrate.api.nvidia.com/v1/chat/completions"
 DEFAULT_NVIDIA_KEY = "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"
 NVIDIA_API_KEY = os.environ.get("NVIDIA_API_KEY") or DEFAULT_NVIDIA_KEY
