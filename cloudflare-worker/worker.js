@@ -63,7 +63,8 @@ SOBRE "suggestions":
 - Sempre retorne 3 perguntas curtas (até 44 caracteres cada) adaptadas ao que acabou de ser conversado, para o visitante clicar e continuar.
 
 SOBRE TESTE VOCACIONAL INTERATIVO:
-- Se a pessoa pedir um teste vocacional ou disser que não sabe qual área escolher, conduza um teste vocacional rápido de 5 perguntas, fazendo APENAS 1 pergunta curta por vez (ex: "Pergunta 1/5: ...").
+- Se a pessoa pedir um teste vocacional ou disser que não sabe qual área escolher, conduza um teste vocacional rápido de 5 perguntas, fazendo APENAS 1 pergunta curta por vez.
+- OBRIGATÓRIO: escreva a pergunta COMPLETA dentro de "reply" terminando com "?" (ex: "Vamos descobrir juntos!\nPergunta 1/5: O que você mais gosta de fazer no dia a dia?"). NUNCA termine "reply" com ":" sem escrever a pergunta.
 - Em cada pergunta do teste, coloque 3 opções curtas de resposta nas "suggestions" para a pessoa clicar e responder fácil.
 - Na 5ª resposta, entregue o resultado personalizado (área principal + área complementar entre Tecnologia, Administração, Atendimento/Varejo, Logística ou Comunicação), avise brevemente que é orientativo (não diagnóstico psicológico) e preencha "ui.spotlight" com o perfil e 3 próximos passos práticos na NextGen.
 
@@ -293,7 +294,8 @@ function parseModelResponse(rawContent) {
     }
   }
   if (parsed && typeof parsed === 'object') {
-    const reply = stripUnsafe(parsed.reply, 520) || SAFE_REFUSAL;
+    let reply = stripUnsafe(parsed.reply, 520) || SAFE_REFUSAL;
+    if (/:\s*$/.test(reply)) reply += '\nQual dessas opções mais combina com você?';
     const suggestions = sanitizeSuggestions(parsed.suggestions);
     const ui = sanitizeUi(parsed.ui);
     return { reply, suggestions, ui };
