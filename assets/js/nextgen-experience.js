@@ -12,17 +12,17 @@
     /(?:<\s*script\b|<\s*iframe\b|<\s*object\b|<\s*embed\b|onerror\s*=|onload\s*=|javascript\s*:)/i
   ];
   var topics = {
-    boasvindas: { label: 'Como funciona?', text: 'Oi! Sou a Lia. Posso te ajudar a montar seu currículo, encontrar vagas, fazer teste vocacional, indicar cursos ou personalizar o site.' },
-    vagas: { label: 'Dicas para conseguir vaga', text: 'Na página de vagas, use os filtros disponíveis para refinar sua busca por área, cidade e inclusão PCD.', href: 'vagas-de-emprego', action: 'Explorar vagas' },
-    criar: { label: 'Montar meu currículo', text: 'Posso te ajudar a cadastrar seu currículo passo a passo! Me conte seu objetivo, formação e experiências ou acesse direto o criador na Jornada.', href: 'jornada?rota=criar', action: 'Cadastrar meu currículo' },
-    empresa: { label: 'Quero contratar talentos', text: 'Conheça o recrutamento por competências da NextGen e gerencie suas vagas no painel da empresa.', href: 'paraempresas', action: 'Conhecer área de empresas' },
-    candidato: { label: 'Sou candidato', text: 'Você pode enviar seu currículo e fazer o teste de habilidades, ou cadastrar um novo currículo na Jornada.', href: 'jornada', action: 'Começar minha jornada' },
-    cv: { label: 'Já tenho currículo', text: 'Você pode pular os cursos e ir direto ao teste de competências na Jornada NextGen.', href: 'jornada', action: 'Testar minhas competências' },
-    cursos: { label: 'Cursos gratuitos', text: 'Explore aulas gratuitas de carreira, tecnologia, atendimento e logística para se preparar no seu ritmo.', href: 'cursos', action: 'Explorar aulas gratuitas' },
-    skills: { label: 'Demonstrar habilidades', text: 'Escolha uma habilidade e resolva um desafio prático para gerar seu relatório de competências.', href: 'avaliacao', action: 'Fazer avaliação prática' },
-    anunciar: { label: 'Anunciar uma vaga', text: 'No painel da empresa você pode cadastrar, editar e gerenciar suas vagas.', href: 'empresa-painel', action: 'Abrir painel da empresa' },
-    acessibilidade: { label: 'Acessibilidade', text: 'Abra Acessibilidade para aumentar o texto, ativar alto contraste ou reduzir movimentos.', accessibility: true, action: 'Abrir acessibilidade' },
-    humano: { label: 'Falar com o suporte', text: 'Na página de contato você pode enviar sua mensagem para a equipe da NextGen.', href: 'fale-conosco', action: 'Falar com a equipe' }
+    boasvindas: { label: 'Como funciona?', text: '- Me diga o que você precisa agora.\n- Posso ajudar com currículo, vagas, cursos ou visual do site.' },
+    vagas: { label: 'Vagas', text: '- Temos 44 vagas pelo Brasil com destaque em Niterói e Maricá.\n- Use os chips de cidade, área e PCD para filtrar em 1 toque.', href: 'vagas-de-emprego', action: 'Explorar vagas' },
+    criar: { label: 'Montar meu currículo', text: '- Me diga sua área de interesse ou objetivo.\n- Ou preencha direto na Jornada para baixar pronto.', href: 'jornada?rota=criar', action: 'Cadastrar currículo' },
+    empresa: { label: 'Para empresas', text: '- Planos Básico (R$ 299), Profissional (R$ 799) e Inclusão (R$ 1.499).\n- Taxa de R$ 250 por contratação e patrocínio de trilhas.', href: 'paraempresas', action: 'Ver planos' },
+    candidato: { label: 'Sou candidato', text: '- Envie seu currículo e faça o teste de habilidades.\n- Se preferir, monte um currículo gratuito na Jornada.', href: 'jornada', action: 'Ir para Jornada' },
+    cv: { label: 'Já tenho currículo', text: '- Você pode ir direto ao teste sem fazer cursos.\n- Ao passar, conquista o Selo NextGen.', href: 'jornada', action: 'Fazer teste' },
+    cursos: { label: 'Cursos gratuitos', text: '- Aulas gratuitas de Tecnologia, Administração, Atendimento e Logística.\n- Conclua para conquistar o Selo NextGen.', href: 'cursos', action: 'Ver cursos' },
+    skills: { label: 'Avaliação prática', text: '- Escolha uma área e resolva tarefas práticas.\n- Gere seu relatório para apresentar ao RH.', href: 'avaliacao', action: 'Fazer avaliação' },
+    anunciar: { label: 'Publicar vaga', text: '- Cadastre vagas e filtre talentos com Selo NextGen no painel do RH.', href: 'empresa-painel', action: 'Abrir painel' },
+    acessibilidade: { label: 'Acessibilidade', text: '- Ajuste tamanho da fonte, alto contraste e redução de movimento.', accessibility: true, action: 'Abrir acessibilidade' },
+    humano: { label: 'Falar com a equipe', text: '- Prefere atendimento humano? Envie sua mensagem para nossa equipe.', href: 'fale-conosco', action: 'Falar com a equipe' }
   };
   function inspectExploit(value) {
     var clean = String(value || '').replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 1000);

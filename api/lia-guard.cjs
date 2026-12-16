@@ -96,9 +96,6 @@ function sanitizeOutput(rawOutput) {
     .replace(/\n{3,}/g, '\n\n')
     .trim();
   if (!text) return SAFE_REFUSAL;
-  if (text.length > 1200) {
-    text = text.slice(0, 1197).replace(/\s+\S*$/, '') + '…';
-  }
   return text;
 }
 
