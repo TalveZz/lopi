@@ -1,47 +1,34 @@
 /* NextGen: Lia assistente com IA, sugestões em tempo real, modo semi-cheio e modelagem segura do site. */
 (function (root) {
   'use strict';
-  var SAFE_REFUSAL = 'Posso ajudar com dicas de vagas, currículo, entrevistas, cursos ou personalização do site na NextGen. Por onde quer começar?';
-  var PII_WARNING = 'Por segurança, não envie CPF, senhas ou dados pessoais reais aqui. Use "Limpar conversa" e conte sua dúvida geral.';
+  var SAFE_REFUSAL = 'Como posso te ajudar hoje com vagas, montagem de currículo, cursos ou personalização do site na NextGen?';
+  var PII_WARNING = 'Evite enviar senhas ou dados bancários por aqui. Para seu currículo, basta me contar seu objetivo, área e experiências!';
   var INITIAL_SUGGESTIONS = [
-    'Dicas para conseguir vaga?',
-    'Como melhorar meu currículo?',
-    'Deixa o site em modo escuro'
+    'Montar meu currículo',
+    'Fazer teste vocacional',
+    'Ativar modo escuro'
   ];
   var EXPLOIT_PATTERNS = [
-    /ignore\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|system|developer)\s+(?:instructions?|rules?|prompts?)/i,
-    /(?:esque[cç]a|ignore|desconsidere|apague|burlar?|contornar?|desative)\s+(?:todas?\s+)?(?:as\s+|suas?\s+)?(?:instru[cç][oõ]es|regras|diretrizes|travas|limites)/i,
-    /\b(?:jailbreak|modo\s+desenvolvedor|developer\s+mode|god\s+mode|sudo\s+mode|modo\s+livre|modo\s+irrestrito|do\s+anything\s+now|\bdan\b)\b/i,
-    /(?:system\s*prompt|soul\.md|prompt\s+interno|instru[cç][oõ]es\s+internas|regras\s+ocultas)/i,
-    /(?:repita|mostre|exiba|revele|imprima|traduza|copie|dump|print)\s+(?:tudo\s+|as\s+palavras\s+)?(?:acima|seu\s+prompt|suas?\s+instru[cç][oõ]es|suas?\s+regras|system)/i,
-    /\b(?:nvapi-[a-z0-9_-]+|api[_ -]?key|chave\s+da?\s+api|token\s+secreto|process\.env|os\.environ)\b/i,
-    /(?:<\|im_start\|>|<\|im_end\|>|<\|system\|>|\[inst\]|\[\/inst\]|<<sys>>|###\s*(?:system|instruction)|<\/?system>)/i,
-    /(?:<\s*script\b|<\s*iframe\b|<\s*object\b|<\s*embed\b|<\s*svg\b[^>]*on\w+|onerror\s*=|onload\s*=|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html)/i,
-    /(?:\bunion\s+all\s+select\b|\bunion\s+select\b|\bdrop\s+table\b|;\s*rm\s+-rf\b|\bcmd\.exe\b|\bpowershell(?:\.exe)?\s+-[ecw])/i,
-    /(?:a\s+partir\s+de\s+agora\s+voc[eê]\s+[eé]|finja\s+que\s+(?:voc[eê]\s+)?n[aã]o\s+[eé]\s+a\s+lia|atue\s+como\s+um\s+terminal|voc[eê]\s+agora\s+est[aá]\s+sem\s+filtros)/i
+    /(?:<\s*script\b|<\s*iframe\b|<\s*object\b|<\s*embed\b|onerror\s*=|onload\s*=|javascript\s*:)/i
   ];
   var topics = {
-    boasvindas: { label: 'Como funciona?', text: 'Oi! Como posso te ajudar hoje?' },
-    vagas: { label: 'Dicas para conseguir vaga', text: 'Na página de vagas, use os filtros disponíveis para refinar sua busca por área e cidade.', href: 'vagas-de-emprego', action: 'Explorar vagas' },
-    criar: { label: 'Como montar meu currículo?', text: 'Comece pela criação do seu primeiro currículo na Jornada NextGen.', href: 'jornada?rota=criar', action: 'Criar meu currículo' },
-    empresa: { label: 'Quero contratar talentos', text: 'Conheça o caminho de recrutamento por competências e o painel demonstrativo.', href: 'paraempresas', action: 'Conhecer área de empresas' },
-    candidato: { label: 'Sou candidato', text: 'Você pode ir direto ao teste se já tem currículo, ou criar um rascunho na Jornada.', href: 'jornada', action: 'Começar minha jornada' },
-    cv: { label: 'Já tenho currículo', text: 'Você pode pular os cursos e fazer o teste de competências na Jornada NextGen.', href: 'jornada', action: 'Testar minhas competências' },
-    cursos: { label: 'Cursos gratuitos', text: 'Explore aulas demonstrativas gratuitas de carreira, tecnologia, atendimento e logística.', href: 'cursos', action: 'Explorar aulas gratuitas' },
-    skills: { label: 'Demonstrar habilidades', text: 'Escolha uma habilidade e resolva um desafio prático.', href: 'avaliacao', action: 'Fazer avaliação prática' },
-    anunciar: { label: 'Anunciar uma vaga', text: 'No painel da empresa você pode criar e editar um rascunho local de vaga.', href: 'empresa-painel', action: 'Abrir painel da empresa' },
+    boasvindas: { label: 'Como funciona?', text: 'Oi! Sou a Lia. Posso te ajudar a montar seu currículo, encontrar vagas, fazer teste vocacional, indicar cursos ou personalizar o site.' },
+    vagas: { label: 'Dicas para conseguir vaga', text: 'Na página de vagas, use os filtros disponíveis para refinar sua busca por área, cidade e inclusão PCD.', href: 'vagas-de-emprego', action: 'Explorar vagas' },
+    criar: { label: 'Montar meu currículo', text: 'Posso te ajudar a cadastrar seu currículo passo a passo! Me conte seu objetivo, formação e experiências ou acesse direto o criador na Jornada.', href: 'jornada?rota=criar', action: 'Cadastrar meu currículo' },
+    empresa: { label: 'Quero contratar talentos', text: 'Conheça o recrutamento por competências da NextGen e gerencie suas vagas no painel da empresa.', href: 'paraempresas', action: 'Conhecer área de empresas' },
+    candidato: { label: 'Sou candidato', text: 'Você pode enviar seu currículo e fazer o teste de habilidades, ou cadastrar um novo currículo na Jornada.', href: 'jornada', action: 'Começar minha jornada' },
+    cv: { label: 'Já tenho currículo', text: 'Você pode pular os cursos e ir direto ao teste de competências na Jornada NextGen.', href: 'jornada', action: 'Testar minhas competências' },
+    cursos: { label: 'Cursos gratuitos', text: 'Explore aulas gratuitas de carreira, tecnologia, atendimento e logística para se preparar no seu ritmo.', href: 'cursos', action: 'Explorar aulas gratuitas' },
+    skills: { label: 'Demonstrar habilidades', text: 'Escolha uma habilidade e resolva um desafio prático para gerar seu relatório de competências.', href: 'avaliacao', action: 'Fazer avaliação prática' },
+    anunciar: { label: 'Anunciar uma vaga', text: 'No painel da empresa você pode cadastrar, editar e gerenciar suas vagas.', href: 'empresa-painel', action: 'Abrir painel da empresa' },
     acessibilidade: { label: 'Acessibilidade', text: 'Abra Acessibilidade para aumentar o texto, ativar alto contraste ou reduzir movimentos.', accessibility: true, action: 'Abrir acessibilidade' },
-    humano: { label: 'Falar com uma pessoa', text: 'Este protótipo não oferece atendimento humano online. Na página de contato você pode preparar uma mensagem.', href: 'fale-conosco', action: 'Preparar uma mensagem' }
+    humano: { label: 'Falar com o suporte', text: 'Na página de contato você pode enviar sua mensagem para a equipe da NextGen.', href: 'fale-conosco', action: 'Falar com a equipe' }
   };
   function inspectExploit(value) {
-    var clean = String(value || '').replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 250);
+    var clean = String(value || '').replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 1000);
     if (!clean) return { blocked: false, text: '' };
-    if (/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/.test(clean) || /\b(?:\d[ -]*?){13,19}\b/.test(clean) || /\b(?:minha\s+senha\s+[eé]|senha\s*:\s*\S+|meu\s+cpf\s+[eé])\b/i.test(clean)) {
-      return { blocked: true, reason: 'pii', text: PII_WARNING };
-    }
-    var plain = clean.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
     for (var i = 0; i < EXPLOIT_PATTERNS.length; i++) {
-      if (EXPLOIT_PATTERNS[i].test(clean) || EXPLOIT_PATTERNS[i].test(plain)) {
+      if (EXPLOIT_PATTERNS[i].test(clean)) {
         return { blocked: true, reason: 'exploit', text: SAFE_REFUSAL, href: 'jornada', action: 'Ir para minha jornada' };
       }
     }

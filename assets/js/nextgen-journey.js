@@ -42,7 +42,7 @@
  $('assessment-form').addEventListener('submit',event=>{
   event.preventDefault();const answers=core.questions[activeArea].map((q,i)=>{const el=document.querySelector('input[name="question-'+i+'"]:checked');return el?Number(el.value):null;});
   let outcome;try{outcome=core.evaluate(activeArea,answers);}catch(error){$('assessment-error').textContent=error.message;const first=answers.indexOf(null);if(first>=0)document.querySelector('input[name="question-'+first+'"]').focus();return;}
-  $('result-score').textContent=outcome.score+'% de acertos';$('result-title').textContent=outcome.passed?'Selo NextGen demonstrativo':'Você já sabe onde pode avançar.';
+  $('result-score').textContent=outcome.score+'% de acertos';$('result-title').textContent=outcome.passed?'Selo NextGen de Habilidades':'Você já sabe onde pode avançar.';
   $('result-summary').textContent=outcome.passed?'Você acertou '+outcome.correct+' de '+outcome.total+' situações introdutórias em '+names[activeArea]+'. Não precisa fazer um curso para explorar as vagas.':'Você acertou '+outcome.correct+' de '+outcome.total+' situações. Revise as explicações, explore os cursos se quiser e tente novamente. As vagas continuam disponíveis para você.';
   $('review').replaceChildren();core.questions[activeArea].forEach((q,i)=>{const article=document.createElement('div');article.className='review-item';const title=document.createElement('strong');title.textContent=(i+1)+'. '+q.text;const choice=document.createElement('p');choice.textContent='Sua resposta: '+q.options[answers[i]];const answer=document.createElement('p');answer.textContent='Resposta indicada: '+q.options[q.correct]+'. '+q.explanation;article.append(title,choice,answer);$('review').append(article);});stage('result');
  });

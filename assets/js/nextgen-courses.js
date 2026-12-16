@@ -62,7 +62,7 @@
     try { return completions.has(id) || localStorage.getItem(key(id)) === 'complete'; } catch { return completions.has(id); }
   }
   function shell(title, content) {
-    dialog.innerHTML = `<div class="course-dialog-inner"><div class="course-dialog-bar"><p>AULA ABERTA · DEMONSTRAÇÃO</p><button class="course-close" type="button" data-action="close">Fechar</button></div><h2 id="course-dialog-title" tabindex="-1">${title}</h2><p id="course-dialog-note" class="course-dialog-note">Amostra gratuita, sem matrícula. A conclusão é apenas local: não é um certificado nem comprovação profissional.</p>${content}</div>`;
+    dialog.innerHTML = `<div class="course-dialog-inner"><div class="course-dialog-bar"><p>AULA GRATUITA</p><button class="course-close" type="button" data-action="close">Fechar</button></div><h2 id="course-dialog-title" tabindex="-1">${title}</h2><p id="course-dialog-note" class="course-dialog-note">Amostra gratuita, sem matrícula. A conclusão é apenas local: não é um certificado nem comprovação profissional.</p>${content}</div>`;
     dialog.scrollTop = 0;
     if (dialog.open) dialog.querySelector('h2').focus();
   }

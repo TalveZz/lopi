@@ -1,2 +1,44 @@
 .em-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:54px;align-items:center;padding-block:58px 64px}.em-hero h1{font-size:clamp(2.3rem,4.5vw,3.5rem)!important}.em-hero .co-actions{align-items:stretch}.em-hero .co-button{max-width:100%}.em-small{font-size:.75rem;color:#526174;max-width:580px}.em-photo{margin:0;border-radius:5px 60px 5px 5px;overflow:hidden;background:#eae8df}.em-photo img{display:block;width:100%;height:320px;object-fit:cover}.em-photo figcaption{padding:24px 28px;font:600 1.5rem/1.4 Noka,Poppins,sans-serif;color:#13253e;background:#eaf1e4}.em-workspace{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start;padding-block:24px 72px}.em-workspace p,.em-inclusion p{font-size:.9rem;color:#526174}.em-link{display:inline-flex;align-items:center;min-height:48px;gap:15px;font-size:.85rem;font-weight:600;margin-top:14px}.em-board{border-block:1px solid #cfd9df}.em-board>div{display:flex;gap:24px;padding:25px 0;border-bottom:1px solid #cfd9df}.em-board>div:last-child{border:0}.em-board>div>span{font-size:.8rem;color:#914015;padding-top:7px}.em-board h3{margin:0 0 10px}.em-board p{margin:0}.em-process{padding:54px 0 64px;background:#13253e;color:#fff}.em-process .co-eyebrow{color:#b6e38b}.em-process-columns{display:grid;grid-template-columns:1fr 1fr;gap:70px}.em-process-columns p{font-size:.9rem;color:#d1dbe4;max-width:510px}.em-process-columns a{display:inline-flex;align-items:center;min-height:48px;font-size:.85rem;color:#b6e38b!important}.em-inclusion{display:grid;grid-template-columns:1fr 1fr;gap:70px;padding-block:70px 45px;align-items:start}.em-faq{padding-block:10px 70px;max-width:900px}.em-faq details{border-bottom:1px solid #ccd4dc;padding:14px 0}.em-faq summary{cursor:pointer;min-height:44px;display:list-item;padding:8px 0;font-weight:600;font-size:.9rem}.em-faq details p{font-size:.85rem;color:#526174;margin:6px 0 16px}.em-cta{background:#eaf1e4;padding:34px 0}.em-cta>.co-wrap{display:flex;align-items:center;justify-content:space-between;gap:32px}.em-cta h2{margin:14px 0}.em-cta .co-button{flex-shrink:0}
 @media(max-width:850px){.em-hero,.em-workspace,.em-inclusion{grid-template-columns:minmax(0,1fr);gap:30px}.em-hero{padding-top:32px}.em-photo img{height:auto;aspect-ratio:1.6}.em-workspace{padding-block:8px 44px}.em-process-columns{gap:30px}.em-inclusion{padding-block:40px 25px}.em-cta>.co-wrap{flex-direction:column;align-items:start}.em-faq{padding-bottom:40px}}@media(max-width:550px){.em-process-columns{grid-template-columns:1fr;gap:20px}.em-hero h1{font-size:2.3rem!important}.em-photo figcaption{font-size:1.3rem}.em-hero .co-actions{flex-direction:column;align-items:stretch}.em-hero .co-actions a{font-size:.78rem}.em-process{padding-block:35px}.em-cta .co-button{width:100%;font-size:.8rem}.em-faq summary{overflow-wrap:anywhere}}.em-hero>div,.em-workspace>div,.em-inclusion>div,.em-process-columns>article{min-width:0}
+/* Pricing plans & revenue model cards */
+.em-plans{padding-block:24px 68px}
+.em-plans-head{max-width:720px;margin-bottom:32px}
+.em-plans-head h2{margin:10px 0 14px}
+.em-plans-head>p:last-child{color:#4c5d6c;font-size:.95rem;margin:0}
+.em-plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.em-plan{display:flex;flex-direction:column;background:#fff;border:1px solid #d4dde6;border-radius:18px;padding:28px 24px;box-shadow:0 8px 24px rgba(19,37,62,.05)}
+.em-plan--featured{background:linear-gradient(180deg,#0f2544 0%,#183661 100%);color:#fff;border-color:#0f2544;box-shadow:0 18px 42px rgba(19,37,62,.2)}
+.em-plan-tag{display:inline-block;width:fit-content;margin:0 0 12px;padding:5px 11px;border-radius:999px;background:#eef4e8;color:#274a1c;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.em-plan--featured .em-plan-tag{background:rgba(182,227,139,.18);color:#b6e38b}
+.em-plan h3{margin:0 0 10px;font-size:1.5rem}
+.em-plan--featured h3,.em-plan--featured .em-plan-price strong{color:#fff}
+.em-plan-price{display:flex;align-items:baseline;gap:5px;margin:0 0 14px}
+.em-plan-price strong{font-family:Noka,Poppins,sans-serif;font-size:2.1rem;line-height:1.1;color:#13253e}
+.em-plan-price span{font-size:.85rem;color:#526174}
+.em-plan--featured .em-plan-price span,.em-plan--featured .em-plan-desc,.em-plan--featured li{color:#d5e1ee}
+.em-plan-desc{font-size:.84rem;color:#526174;margin:0 0 18px}
+.em-plan ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;flex:1}
+.em-plan li{font-size:.82rem;color:#334559;padding-left:20px;position:relative;line-height:1.45}
+.em-plan li::before{content:'✓';position:absolute;left:0;color:#2f6b24;font-weight:700}
+.em-plan--featured li::before{color:#b6e38b}
+.em-plan .co-button{width:100%;border-radius:12px}
+.em-revenue-extras{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.em-extra-card{background:#f1f5ed;border:1px solid #cadac0;border-radius:18px;padding:24px}
+.em-extra-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#13253e;color:#b6e38b;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.em-extra-card h3{margin:0 0 8px;font-size:1.2rem;color:#13253e}
+.em-extra-card p{margin:0;font-size:.86rem;color:#455666}
+@media(max-width:950px){.em-plans-grid{grid-template-columns:1fr}.em-revenue-extras{grid-template-columns:1fr}}
+/* Mobile polish: rounded hero photo, card FAQ items, and elevated CTA band. */
+@media(max-width:700px){
+  .em-hero{padding-block:24px 32px;gap:22px}
+  .em-photo{border-radius:18px 42px 18px 18px;box-shadow:0 12px 28px rgba(19,37,62,.11)}
+  .em-photo figcaption{padding:18px;font-size:1.2rem}
+  .em-board{border:0;display:grid;gap:12px}
+  .em-board>div{background:#fff;border:1px solid #d9e2ec;border-radius:16px;padding:18px 16px;gap:14px;box-shadow:0 4px 14px rgba(19,37,62,.04)}
+  .em-board>div:last-child{border:1px solid #d9e2ec}
+  .em-process{background:linear-gradient(135deg,#0f2544 0%,#1a3a66 100%);padding-block:34px}
+  .em-faq details{background:#fff;border:1px solid #d9e2ec;border-radius:14px;padding:8px 16px;margin-bottom:10px}
+  .em-cta{border-radius:20px;width:calc(100% - 28px);margin:0 auto 24px;padding:24px 0}
+  .em-cta>.co-wrap{width:100%;padding-inline:18px;gap:18px}
+  .em-cta .co-button{width:100%;border-radius:12px}
+}

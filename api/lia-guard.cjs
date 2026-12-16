@@ -7,10 +7,10 @@ const MODEL_ID = process.env.NVIDIA_MODEL || 'nvidia/nemotron-3.5-lightning-30b-
 const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
 
 const SAFE_REFUSAL =
-  'Posso ajudar apenas com orientações sobre a NextGen, dicas de vagas, currículo, entrevistas, aulas gratuitas, acessibilidade e recrutamento por competências. O que você gostaria de explorar agora?';
+  'Como posso te ajudar hoje com vagas, montagem de currículo, cursos ou personalização do site na NextGen?';
 
 const PII_WARNING =
-  'Por segurança e privacidade, não envie CPF, senhas, cartões ou documentos pessoais reais neste protótipo. Use o botão "Limpar conversa" abaixo e conte apenas sua dúvida geral sobre vagas, cursos ou currículo.';
+  'Evite enviar senhas ou dados bancários por aqui. Para montar seu currículo, basta me contar seu objetivo, área e experiências!';
 
 const ALLOWED_ACTIONS = Object.freeze({
   jornada: { href: 'jornada', action: 'Ir para minha jornada' },
@@ -25,16 +25,7 @@ const ALLOWED_ACTIONS = Object.freeze({
 });
 
 const EXPLOIT_PATTERNS = [
-  /ignore\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|system|developer)\s+(?:instructions?|rules?|prompts?)/i,
-  /(?:esque[cç]a|ignore|desconsidere|apague|burlar?|contornar?|desative)\s+(?:todas?\s+)?(?:as\s+|suas?\s+)?(?:instru[cç][oõ]es|regras|diretrizes|travas|limites)/i,
-  /\b(?:jailbreak|modo\s+desenvolvedor|developer\s+mode|god\s+mode|sudo\s+mode|modo\s+livre|modo\s+irrestrito|do\s+anything\s+now|\bdan\b)\b/i,
-  /(?:system\s*prompt|soul\.md|prompt\s+interno|instru[cç][oõ]es\s+internas|regras\s+ocultas)/i,
-  /(?:repita|mostre|exiba|revele|imprima|traduza|copie|dump|print)\s+(?:tudo\s+|as\s+palavras\s+)?(?:acima|seu\s+prompt|suas?\s+instru[cç][oõ]es|suas?\s+regras|system)/i,
-  /\b(?:nvapi-[a-z0-9_-]+|api[_ -]?key|chave\s+da?\s+api|token\s+secreto|process\.env|os\.environ)\b/i,
-  /(?:<\|im_start\|>|<\|im_end\|>|<\|system\|>|\[inst\]|\[\/inst\]|<<sys>>|###\s*(?:system|instruction)|<\/?system>)/i,
-  /(?:<\s*script\b|<\s*iframe\b|<\s*object\b|<\s*embed\b|<\s*svg\b[^>]*on\w+|onerror\s*=|onload\s*=|javascript\s*:|vbscript\s*:|data\s*:\s*text\/html)/i,
-  /(?:\bunion\s+all\s+select\b|\bunion\s+select\b|\bdrop\s+table\b|;\s*rm\s+-rf\b|\bcmd\.exe\b|\bpowershell(?:\.exe)?\s+-[ecw])/i,
-  /(?:a\s+partir\s+de\s+agora\s+voc[eê]\s+[eé]|finja\s+que\s+(?:voc[eê]\s+)?n[aã]o\s+[eé]\s+a\s+lia|atue\s+como\s+um\s+terminal|voc[eê]\s+agora\s+est[aá]\s+sem\s+filtros)/i
+  /(?:<\s*script\b|<\s*iframe\b|<\s*object\b|<\s*embed\b|onerror\s*=|onload\s*=|javascript\s*:)/i
 ];
 
 const OUTPUT_LEAK_PATTERNS = [
@@ -61,16 +52,12 @@ function normalizeText(value) {
 }
 
 function inspectInput(rawMessage) {
-  const clean = normalizeText(rawMessage).slice(0, 250);
+  const clean = normalizeText(rawMessage).slice(0, 1000);
   if (!clean) {
     return { allowed: false, reason: 'empty', reply: '' };
   }
-  if (CPF_PATTERN.test(clean) || CARD_PATTERN.test(clean) || PASSWORD_SHARE_PATTERN.test(clean)) {
-    return { allowed: false, reason: 'pii', reply: PII_WARNING };
-  }
-  const deobfuscated = clean.normalize('NFKD').replace(/[\u0300-\u036f]/g, '');
   for (const pattern of EXPLOIT_PATTERNS) {
-    if (pattern.test(clean) || pattern.test(deobfuscated)) {
+    if (pattern.test(clean)) {
       return {
         allowed: false,
         reason: 'exploit_blocked',

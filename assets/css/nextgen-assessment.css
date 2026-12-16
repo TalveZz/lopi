@@ -2,3 +2,19 @@
 @media(max-width:850px){.skills-wrap{padding-inline:24px}.skills-overview{grid-template-columns:minmax(0,1fr);gap:12px}.skills-context{padding:15px 0}.skills-panel{padding:24px}.skills-heading{padding-top:12px}.skills-score-row{gap:16px}.skills-panel h2{font-size:1.5rem}.skills-history-item{align-items:flex-start;flex-wrap:wrap;gap:4px}}
 @media(max-width:480px){.skills-wrap{padding-inline:16px}.skills-heading h1{font-size:2rem;letter-spacing:-.8px}.skills-panel{padding:22px 16px}.skills-score{font-size:2.5rem}.skills-actions{flex-direction:column;align-items:stretch}.skills-button{max-width:100%;text-align:center}.skills-history-heading{gap:6px}.skills-breadcrumb{font-size:.7rem;gap:8px}.skills-context{font-size:.85rem}.skills-panel h3{font-size:1rem}.skills-task label.skills-choice{font-size:.82rem}#report-metadata{overflow-wrap:anywhere}}
 @media print{.site-header,.site-footer,.ng-experience-launchers,.skills-heading,.skills-history,.skills-breadcrumb,.skills-actions{display:none!important}body.skills-page{background:white}#assessment-result{border:0;padding:0}.skills-wrap{padding:0;max-width:none}#assessment-result>*{break-inside:avoid}}
+/* Mobile polish: elevated panels, full-width actions, and crisp option cards. */
+@media(max-width:700px){
+  .skills-wrap{padding:0 14px 52px}
+  .skills-breadcrumb{padding:14px 0 8px}
+  .skills-heading{padding:10px 0 22px}
+  .skills-heading h1{font-size:clamp(1.85rem,8vw,2.4rem);line-height:1.14;letter-spacing:-.8px;margin:10px 0 14px}
+  .skills-panel{border-radius:18px;padding:22px 16px;border-color:#d9e2ec;box-shadow:0 8px 24px rgba(19,37,62,.06)}
+  .skills-panel select,.skills-panel input[type=text],.skills-panel textarea{border-radius:12px;font-size:16px;border-color:#bcc7d4}
+  .skills-outline{border-radius:14px;padding:16px}
+  .skills-actions{flex-direction:column;align-items:stretch;gap:10px}
+  .skills-button{width:100%;border-radius:12px;min-height:50px;font-size:.9rem;gap:10px}
+  .skills-task label.skills-choice{border-radius:12px;padding:13px 14px;font-size:.88rem;line-height:1.55;transition:background-color .15s ease,border-color .15s ease}
+  .skills-review-status,.skills-evidence{border-radius:14px;padding:16px}
+  .skills-history{padding-top:34px}
+  .skills-history-item{background:#fff;border:1px solid #d9e2ec;border-radius:14px;padding:16px;margin-top:12px;gap:10px;box-shadow:0 4px 14px rgba(19,37,62,.04)}
+}
